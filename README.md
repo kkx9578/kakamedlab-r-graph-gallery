@@ -1,8 +1,14 @@
-# R Graph Gallery Skill (unofficial, full offline snapshot)
+# KAKAMEDLAB R Graph Gallery
 
-[中文](#中文说明) · [English](#english)
+由卡卡的Med大模型实验室打造的 R 绘图 Skill
+
+[![卡卡的Med大模型实验室课程学习入口与长期支持](https://raw.githubusercontent.com/kkx9578/KAKAMEDLAB-ResearchFlow/main/assets/kakamedlab-course-support.jpg)](https://github.com/kkx9578/KAKAMEDLAB-ResearchFlow)
+
+> **课程学习与长期支持 / Course learning and long-term support:** 立即访问 [临床大语言模型应用 SCI 课程](https://github.com/kkx9578/KAKAMEDLAB-ResearchFlow)，获取课程学习入口与长期支持。 Start learning with the [Clinical Large Language Model Application SCI Course](https://github.com/kkx9578/KAKAMEDLAB-ResearchFlow) for course access and long-term support.
 
 > **Attribution first:** this is an unofficial community project. The R Graph Gallery website, examples, source code, images, and other vendored materials were created by **Holtz Yan (Yan Holtz) and the upstream contributors**, not by this repository's maintainer. The original project is [holtzy/R-graph-gallery](https://github.com/holtzy/R-graph-gallery) and the official website is [r-graph-gallery.com](https://r-graph-gallery.com/).
+
+[中文](#中文说明) · [English](#english)
 
 ## 中文说明
 
@@ -32,7 +38,7 @@
 克隆到 Codex 的本地 skills 目录：
 
 ```powershell
-git clone https://github.com/kkx9578/r-graph-gallery-skill.git "$env:USERPROFILE\.codex\skills\r-graph-gallery"
+git clone https://github.com/kkx9578/kakamedlab-r-graph-gallery.git "$env:USERPROFILE\.codex\skills\kakamedlab-r-graph-gallery"
 ```
 
 重新启动 Codex 后，可以直接提出类似请求：
