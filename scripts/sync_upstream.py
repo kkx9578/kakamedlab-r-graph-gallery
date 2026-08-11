@@ -199,12 +199,23 @@ def export_git_tree(checkout: Path, destination: Path) -> tuple[dict[str, str], 
     return rewrites, exported_paths
 
 
+def _temporary_sibling(parent: Path, marker: str) -> Path:
+    if marker not in {"s", "b"}:
+        raise ValueError(f"Unsupported temporary path marker: {marker}")
+    parent = parent.resolve()
+    for _ in range(10):
+        candidate = parent / f".{marker}-{uuid.uuid4().hex[:8]}"
+        if not candidate.exists():
+            return candidate
+    raise FileExistsError(f"Could not allocate a temporary path under {parent}")
+
+
 def _replace_vendor_tree(staging: Path, destination: Path) -> None:
     assets_dir = destination.parent.resolve()
     if staging.parent.resolve() != assets_dir:
         raise ValueError("Staging and destination must share the skill assets directory")
 
-    backup = assets_dir / f".{destination.name}.backup-{uuid.uuid4().hex}"
+    backup = _temporary_sibling(assets_dir, "b")
     had_destination = destination.exists()
     if had_destination:
         destination.rename(backup)
@@ -238,7 +249,7 @@ def sync(
     if destination.parent != assets_dir:
         raise ValueError("Vendor destination escaped the skill assets directory")
 
-    staging = assets_dir / f".{destination.name}.staging-{uuid.uuid4().hex}"
+    staging = _temporary_sibling(assets_dir, "s")
     try:
         with tempfile.TemporaryDirectory(prefix="r-graph-gallery-sync-") as raw_temp:
             checkout = Path(raw_temp) / "checkout"

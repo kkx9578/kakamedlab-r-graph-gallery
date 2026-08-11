@@ -10,6 +10,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 
 from sync_upstream import (  # noqa: E402
     _git,
+    _temporary_sibling,
     copy_worktree,
     export_git_tree,
     sanitize_git_path,
@@ -18,6 +19,18 @@ from sync_upstream import (  # noqa: E402
 
 
 class SyncUpstreamTests(unittest.TestCase):
+    def test_temporary_sibling_name_keeps_windows_paths_short(self):
+        with tempfile.TemporaryDirectory() as raw:
+            assets_dir = Path(raw) / "assets"
+            assets_dir.mkdir()
+            staging = _temporary_sibling(assets_dir, "s")
+            backup = _temporary_sibling(assets_dir, "b")
+
+            self.assertEqual(staging.parent, assets_dir.resolve())
+            self.assertEqual(backup.parent, assets_dir.resolve())
+            self.assertLessEqual(len(staging.name), 11)
+            self.assertLessEqual(len(backup.name), 11)
+
     def test_git_failure_includes_stderr(self):
         with tempfile.TemporaryDirectory() as raw:
             with self.assertRaisesRegex(RuntimeError, "Git command failed"):
