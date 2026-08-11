@@ -8,10 +8,20 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 
-from sync_upstream import copy_worktree, validate_checkout  # noqa: E402
+from sync_upstream import (  # noqa: E402
+    _git,
+    copy_worktree,
+    sanitize_git_path,
+    validate_checkout,
+)
 
 
 class SyncUpstreamTests(unittest.TestCase):
+    def test_git_failure_includes_stderr(self):
+        with tempfile.TemporaryDirectory() as raw:
+            with self.assertRaisesRegex(RuntimeError, "Git command failed"):
+                _git("rev-parse", "HEAD", cwd=Path(raw))
+
     def test_validate_checkout_rejects_missing_license(self):
         with tempfile.TemporaryDirectory() as raw:
             checkout = Path(raw)
@@ -24,6 +34,47 @@ class SyncUpstreamTests(unittest.TestCase):
 
             with self.assertRaisesRegex(ValueError, "LICENSE"):
                 validate_checkout(checkout)
+
+    def test_validate_checkout_accepts_license_from_git_object(self):
+        with tempfile.TemporaryDirectory() as raw:
+            checkout = Path(raw)
+            subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True)
+            subprocess.run(
+                ["git", "-C", str(checkout), "config", "user.name", "Test"],
+                check=True,
+            )
+            subprocess.run(
+                ["git", "-C", str(checkout), "config", "user.email", "test@local.invalid"],
+                check=True,
+            )
+            license_path = checkout / "LICENSE"
+            license_path.write_text("MIT License", encoding="utf-8")
+            subprocess.run(["git", "-C", str(checkout), "add", "LICENSE"], check=True)
+            subprocess.run(
+                ["git", "-C", str(checkout), "commit", "-m", "license"],
+                check=True,
+                capture_output=True,
+            )
+            expected = subprocess.run(
+                ["git", "-C", str(checkout), "rev-parse", "HEAD"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            license_path.unlink()
+
+            self.assertEqual(validate_checkout(checkout), expected)
+
+    def test_sanitize_git_path_percent_encodes_windows_invalid_characters(self):
+        self.assertEqual(
+            sanitize_git_path(r"HTML\table95.html"),
+            "HTML%5Ctable95.html",
+        )
+        self.assertEqual(
+            sanitize_git_path("OLD_GALLERY_RSCRIPT/*R"),
+            "OLD_GALLERY_RSCRIPT/%2AR",
+        )
+        self.assertEqual(sanitize_git_path("277-example.Rmd"), "277-example.Rmd")
 
     def test_copy_worktree_excludes_git(self):
         with tempfile.TemporaryDirectory() as raw:
