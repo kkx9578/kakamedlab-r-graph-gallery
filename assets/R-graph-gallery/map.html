@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+  <!-- Google Analytics + AdThrive -->
+
+<!-- AdThrive Head Tag Manual -->
+<script data-no-optimize="1" data-cfasync="false">
+    (function(w, d) {
+    w.adthrive = w.adthrive || {};
+    w.adthrive.cmd = w.
+    adthrive.cmd || [];
+    w.adthrive.plugin = 'adthrive-ads-manual';
+    w.adthrive.host = 'ads.adthrive.com';var s = d.createElement('script');
+    s.async = true;
+    s.referrerpolicy='no-referrer-when-downgrade';
+    s.src = 'https://' + w.adthrive.host + '/sites/6434363fc11d8059e61106b4/ads.min.js?referrer=' + w.encodeURIComponent(w.location.href) + '&cb=' + (Math.floor(Math.random() * 100) + 1);
+    var n = d.getElementsByTagName('script')[0];
+    n.parentNode.insertBefore(s, n);
+    })(window, document);
+</script>
+<!-- End of AdThrive Head Tag -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-79254642-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-79254642-1');
+    </script>
+
+
+
+    <!-- Google Analytics + OutboundLink + Google Adsense -->
+
+
+    <meta charset="utf-8">
+    <title>Background map &#124; the R Graph Gallery</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="R has great dedicated libraries to work with geospatial data. This section of the gallery displays several examples of background maps, always with explanation and reproducible code.">
+    <meta name="keywords" content="Data,Dataviz,Datavisualization,R,ggplot2,tidyverse,sf,sp,map,spatial,geo">
+    <meta name="author" content="Yan Holtz">
+    <link rel="icon" href="img/logo/R_single_small.png">
+
+    <meta property="og:title" content="Background map &#124; the R Graph Gallery">
+    <meta property="og:image" content="img/overview_RGG.png">
+    <meta property="og:description" content="R has great dedicated libraries to work with geospatial data. This section of the gallery displays several examples of background maps, always with explanation and reproducible code.">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- Custom styles for this template -->
+    <link href="css/agency.css" rel="stylesheet">
+
+    <!-- JQUERY -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+
+</head>
+
+
+
+<body id="page-top">
+
+
+<!-- THIS ALLOWS TO INSERT THE MENU THAT IS STORED IN A MENU.HTML FILE-->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav"></nav>
+<script>
+$(function(){
+  $("#mainNav").load("html_chunk/menu.html");
+});
+</script>
+
+<!-- THIS ALLOWS TO INSERT THE MODAL OF THE MENU THAT IS STORED IN A MENU_MODAL.HTML FILE-->
+    <div id="modal_menu_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_menu_insertion").load("html_chunk/menu_modal.html");
+      });
+    </script>
+
+    <div id="modal_subscribe_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_subscribe_insertion").load("html_chunk/subscribe_modal.html");
+      });
+    </script>
+
+  <!-- Header -->
+  <header class="masthead" style="padding-top: 150px; padding-bottom: 80px">
+    <div class="textlanding">
+      <h1>Background map in R</h1>
+      <hr class="short_hr">
+      <br>
+      <ul class="list-inline social-buttons">
+        <li class="list-inline-item">
+          <a href="https://twitter.com/R_Graph_Gallery">
+            <i class="fa fa-twitter"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://github.com/holtzy">
+            <i class="fa fa-github" style="color: white"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+            <i class="fa fa-linkedin"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.yan-holtz.com">
+            <i class="fa fa-home"></i>
+          </a>
+        </li>
+      </ul>
+      <br><br>
+      <p style="max-width: 700px; margin: auto">This is the <a href="https://www.data-to-viz.com/graph/map.html">background map</a> section
+        of the gallery. It explains how to build static and interactive maps based on different input data, but does not
+        explain how to plot data on it. See other sections
+        for that: <a href="choropleth-map.html">choropleth</a>, <a href="bubble-map.html">bubble map</a>, <a href="connection-map.html">connection map</a> or <a href="cartogram.html">cartogram</a>.</p>
+  </div>
+</header>
+
+
+
+<!-- THIS ALLOWS TO INSERT THE ADVERTISEMENT BANNER THAT IS STORED IN A BANNER.HTML FILE-->
+<div id="position_for_images"> </div>
+<script>
+$(function(){
+  $("#position_for_images").load("html_chunk/images.html");
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<!-- ======================== PORTFOLIO SECTION ============================ -->
+<!-- Images must be 480 x 480, resize them with ./script_reformat_img.sh output_name.png -->
+<section class="bg" id="portfolio" style="padding-top: 10px">
+  <div class="container">
+
+    <div class="mySeryTitle">Input format and Package overview</div>
+    <hr>
+    <p>R is a great tool for geospatial data analysis. Heaps of dedicated packages exist. Building a map follows those 2 steps:
+    <p><u>Find data, load it in R</u>: region boundaries can be stored in <a href="168-load-a-shape-file-into-r.html">shapefiles</a> or <a href="325-background-map-from-geojson-format-in-r.html">geoJSON files</a>. Some <a href="278-the-maps-library.html">R libraries</a> also provide the data for the most common places. It is also possible to use google map style backgrounds.</p>
+    <p><u>Manipulate and plot it</u>: once geo data are loaded in R you get a geospatial object that has specific features. You can manipulate it and plot it with packages like sp or ggplot2</p>
+    <center><img width="80%" src="img/other/backgroundMapExplanationNew.png" alt="Overview of input data and packages for doing maps in R"></img></center>
+
+
+
+    <br><br><br><br>
+    <div class="mySeryTitle">The <a href="package/leaflet.html">Leaflet</a> package for interactive maps</div>
+    <hr>
+    <p>The <a href="https://rstudio.github.io/leaflet/">leaflet</a> R package is a wrapper of the
+      Javascript <a href="https://leafletjs.com">leaflet.js</a> library. It allows to build stunning
+      interactive maps in minutes with R. Maps can be exported and standalong html files, or be embeded
+      in a R markdown file or a shiny application.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="179-show-a-map-with-leaflet-r.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic</p>
+              <hr>
+              <p class="explanation_portfolio">The most basic background map you can do with R and the leaflet package. Default options only.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/179-show-a-map-with-leaflet-r.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="179-show-a-map-with-leaflet-r.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Zoom and Location</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to zoom on a specific part of the map with the setView function.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/179-2-select-a-zone-in-leaflet-map.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="182-add-circles-rectangles-on-leaflet-map.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Add circles</p>
+              <hr>
+              <p class="explanation_portfolio">Add circles on a Leaflet map</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/182-add-circles-rectangles-on-leaflet-map4-square.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="182-add-circles-rectangles-on-leaflet-map.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Circle size</p>
+              <hr>
+              <p class="explanation_portfolio">Change size of the circles according to a variable</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/182-add-circles-rectangles-on-leaflet-map3-square.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="182-add-circles-rectangles-on-leaflet-map.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Rectangle</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to add rectangles on a leaflet map</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/182-add-circles-rectangles-on-leaflet-map1-square.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="180-change-background-in-leaflet-map.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Change tile</p>
+              <hr>
+              <p class="explanation_portfolio">Several background tiles are offered by leaflet. Learn how to load them, and check the possibilities.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/180-change-background-in-leaflet-map.png" alt="">
+        </a>
+      </div>
+    </div>
+    <center><iframe src="HtmlWidget/backgroundMapTile.html" height="400px" width="100%" style="border:none;"></iframe></center>
+    <p style="padding-top: 10px">Leaflet maps are interactive: try to zoom and drag.</p>
+    <a class="btn btn-secondary" href="180-change-background-in-leaflet-map.html">See Code</a>
+
+
+
+
+
+
+    <br><br><br><br><br><br>
+    <div class="mySeryTitle">The <code>ggmap</code> package for static maps with background tiles</div>
+    <hr>
+    <p>The <a href="https://github.com/dkahle/ggmap">ggmap</a> library makes it easy to retrieve raster map tiles from popular online mapping services like <a href="https://developers.google.com/maps/documentation/static-maps/?hl=en">Google Maps<a>, <a href="https://www.openstreetmap.org/">OpenStreetMap</a> or <a href="http://maps.stamen.com/">Stamen Maps</a>, and plot them using the <a href="ggplot2-package.html">ggplot2</a> framework. It produces static maps like these. Click on an image to get the related code snippet.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="324-map-background-with-the-ggmap-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic</p>
+              <hr>
+              <p class="explanation_portfolio">The most basic background map you can do with R and the ggmap package</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/324-map-background-with-the-ggmap-library1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="324-map-background-with-the-ggmap-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Satellite</p>
+              <hr>
+              <p class="explanation_portfolio">Apply the satellite background to the map</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/324-map-background-with-the-ggmap-library2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="324-map-background-with-the-ggmap-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Roadmap</p>
+              <hr>
+              <p class="explanation_portfolio">Apply the roadmap background to the map</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/324-map-background-with-the-ggmap-library3.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="324-map-background-with-the-ggmap-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Hybrid</p>
+              <hr>
+              <p class="explanation_portfolio">Apply the hybrid background to the map</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/324-map-background-with-the-ggmap-library4.png" alt="">
+        </a>
+      </div>
+    </div>
+    <div id="portfolio-items" class="row justify-content-center">
+      <div class="portfolio-item" >
+        <a class="portfolio-link" href="324-map-background-with-the-ggmap-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Stamen</p>
+              <hr>
+              <p class="explanation_portfolio">Stamen is another tile provider, famous for this watercolour tile.</p>
+            </div>
+          </div>
+          <center><img width="90%" style="max-width: 700px" class="img-fluid" src="img/graph/324-map-background-with-the-ggmap-library5.png" alt=""></center>
+        </a>
+      </div>
+    </div>
+
+
+
+
+    <br><br><br><br><br><br>
+    <div class="mySeryTitle"><code>maps</code>, <code>mapdata</code> and <code>oz</code> to get the most common boundaries</div>
+    <hr>
+    <p>A few libraries provide the most common spatial objects. It avoids the struggle to find the information somewhere on the web. Maps library: Canada, France, Italy, USA and its regions, world cities, NZ. Mapdata library (China, Japan, NZ, World in High resolution) and the oz library (Australia).</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="278-the-maps-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p style="padding-top: 25px">World</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/278-the-maps-library1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="278-the-maps-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p style="padding-top: 25px">USA</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/278-the-maps-library2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="278-the-maps-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p style="padding-top: 25px">France</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/278-the-maps-library3.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-3 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="278-the-maps-library.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p style="padding-top: 25px">New Zealand</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/278-the-maps-library4.png" alt="">
+        </a>
+      </div>
+    </div>
+    <a href="278-the-maps-library.html" class="btn btn-secondary">See all countries</a>
+
+
+
+
+    <br><br><br><br><br><br>
+    <div class="mySeryTitle"><code>sf</code> to read shapefiles and .geojson files</div>
+    <hr>
+    <p>If you are not satisfied with the previous options, you can search the web to find the spatial object you need.
+      This information will most likely be stored under one of these two following formats, and can
+      be read with the <code>sf</code> package:</p>
+    <ul>
+      <li><a href="168-load-a-shape-file-into-r.html">shape file</a>, as described <a href="168-load-a-shape-file-into-r.html">here</a>.</li>
+      <li><a href="325-background-map-from-geojson-format-in-r.html">geojson file</a>, as explained <a href="325-background-map-from-geojson-format-in-r.html">here</a>.</li>
+    </ul>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="168-load-a-shape-file-into-r.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Read and plot Shapefiles</p>
+              <hr>
+              <p class="explanation_portfolio">learn how to read and plot shapefiles thanks to the sf package.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/168-load-a-shape-file-into-r.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="325-background-map-from-geojson-format-in-r.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Read and plot geoJSON files</p>
+              <hr>
+              <p class="explanation_portfolio">learn how to read and plot geoJSON files thanks to the sf package.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/325-background-map-from-geojson-format-in-r.png" alt="">
+        </a>
+      </div>
+    </div>
+    
+    <br /><br /><br /><br />
+    <div class="mySeryTitle">Combine maps with <code>ggiraph</code></div>
+    <hr />
+    <p>
+      <a href="package/ggiraph.html">ggiraph</a> is a package that makes
+      super easy to create <b>interactive charts</b>, and map are not an
+      exception.
+    </p>
+    <p>
+      The chart below automatically maps the countries from the map to the
+      other charts with some nice <b>hover effects</b> thanks to
+      <a href="412-customize-css-in-interactive-ggiraph.html">CSS</a>, which
+      make it easy to understand and intuitive to interpret.
+    </p>
+    <p>Try hovering over it!</p>
+    <iframe
+      src="HtmlWidget/multiple-ggiraph-6.html"
+      height="700"
+      width="850"
+      style="border: none"
+    ></iframe>
+    <a
+      class="btn btn-secondary"
+      href="414-map-multiple-charts-in-ggiraph.html"
+      >Code</a
+    >
+
+
+
+
+
+    <br><br><br><br><br><br>
+    <div class="mySeryTitle">Geospatial data manipulation</div>
+    <hr>
+    <p>Once you've got your geospatial data loaded into R, you are ready to manipulate it. Examples below show how to <b>select a region</b>, how to simplfy the <b>boundaries</b> to get a lighter object, how to compute the <b>region centroids</b> and more.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="169-170-basic-manipulation-of-shapefiles.html#select">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Select</p>
+              <hr>
+              <p class="explanation_portfolio">How to select one or several regions in a geospatial object, and plot it.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/169-170-basic-manipulation-of-shapefiles.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="169-170-basic-manipulation-of-shapefiles.html#simplify">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Simplify</p>
+              <hr>
+              <p class="explanation_portfolio">Simplifying a geospatial object allows to get a lighter object that will be plotted faster.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/169-170-basic-manipulation-of-shapefiles2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="169-170-basic-manipulation-of-shapefiles.html#centroid">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Centroid</p>
+              <hr>
+              <p class="explanation_portfolio">Computing region centroids is a common task: it allows to add region labels afterwards.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/169-170-basic-manipulation-of-shapefiles3.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br><br><br>
+    <div class="mySeryTitle"><code>Rayshader</code> for shaded maps</div>
+    <hr>
+    <p>
+      The <a href="package/rayshader.html">rayshader</a> package is a great tool to create <b>2D</b> and <b>3D</b> maps with a <b>shaded effect</b>. It is particularly useful to create amazing maps with a <b>relief effect</b>. Click on an image to get the related code snippet.
+    </p>
+    <p>
+      The following tutorials will help you understand the basics of <a href="package/rayshader.html">rayshader</a>:
+    </p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="410-map-2d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Default 2D map with rayshader</p>
+              <hr>
+              <p class="explanation_portfolio">How to create a 2D map about the Grand Canyon with rayshader</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/410-map-2d-with-rayshader-square-1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="410-map-2d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Custom texture</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to create your own textures to cutomize your maps</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/410-map-2d-with-rayshader-square-2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="410-map-2d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Shade effect</p>
+              <hr>
+              <p class="explanation_portfolio">Add different shade effects for visually appealing charts</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/410-map-2d-with-rayshader-square-3.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="411-map-3d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Default 3d map</p>
+              <hr>
+              <p class="explanation_portfolio">How to create a 3D map about the Swiss Alps with rayshader</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/411-map-3d-with-rayshader-square-1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="411-map-3d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Custom texture</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to create your own textures to cutomize your maps</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/411-map-3d-with-rayshader-square-2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="411-map-3d-with-rayshader.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Shade effect</p>
+              <hr>
+              <p class="explanation_portfolio">Add different shade effects for visually appealing charts</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/411-map-3d-with-rayshader-square-3.png" alt="">
+        </a>
+      </div>
+    </div>
+
+ </div> 
+</section>
+
+
+<!-- ======================================================================= -->
+
+
+
+
+
+
+
+<!-- ============================ RELATED SECTION ============================ -->
+<section class="bg-light" id="portfolio_landing" style="padding-top: 30px; padding-bottom: 30px; margin-top: 100px;">
+
+<div class="container">
+
+  <p class="mySeryTitle">Related chart types</p>
+  <hr>
+  <div class="row">
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="map.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Map150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Map</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="choropleth-map.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Choropleth150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Choropleth</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="hexbin-map.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/MapHexbin150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Hexbin map</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="cartogram.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Cartogram150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Cartogram</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="connection-map.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/ConnectedMap150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Connection</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="bubble-map.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/BubbleMap150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Bubble map</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ============================ CONTACT SECTION ============================ -->
+
+<!-- ANCHOR -->
+<a name="contactanchor"></a>
+
+<section id="contact" class="bg" style="background-color: white"></section>
+
+<!-- THIS ALLOWS TO INSERT THE CONTACT CHUNK THAT IS STORED IN A CONTACT.HTML FILE-->
+<script>
+$(function(){
+  $("#contact").load("html_chunk/contact.html");
+});
+</script>
+
+
+
+
+
+<!-- ============================ FOOTER SECTION ============================ -->
+
+    <!-- AdThrive Footer Code Start-->
+    <script type="text/javascript" async src="https://btloader.com/tag?o=5698917485248512&upapi=true&domain=r-graph-gallery.com"></script>
+    <script>!function(){"use strict";var e;e=document,function(){var t,n;function r(){var t=e.createElement("script");t.src="https://cafemedia-com.videoplayerhub.com/galleryplayer.js",e.head.appendChild(t)}function a(){var t=e.cookie.match("(^|[^;]+)\s*__adblocker\s*=\s*([^;]+)");return t&&t.pop()}function c(){clearInterval(n)}return{init:function(){var e;"true"===(t=a())?r():(e=0,n=setInterval((function(){100!==e&&"false" !== t || c(), "true" === t && (r(), c()), t = a(), e++}), 50))}}}().init()}();</script>
+    <!-- AdThrive Footer Code End -->
+
+
+
+<footer class="bg-light" id="myFooter"></footer>
+
+<!-- THIS ALLOWS TO INSERT THE FOOTER THAT IS STORED IN A FOOTER.HTML FILE-->
+<script>
+$(function(){
+  $("#myFooter").load("html_chunk/footer.html");
+});
+</script>
+
+<!-- ============================ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =============== JAVASCRIPT SECTION =============== -->
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for this template -->
+    <script src="js/agency.min.js"></script>
+
+
+
+
+<!--============================== -->
+
+
+
+  </body>
+
+</html>

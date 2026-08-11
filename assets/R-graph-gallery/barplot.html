@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+  <!-- Google Analytics + AdThrive -->
+
+<!-- AdThrive Head Tag Manual -->
+<script data-no-optimize="1" data-cfasync="false">
+    (function(w, d) {
+    w.adthrive = w.adthrive || {};
+    w.adthrive.cmd = w.
+    adthrive.cmd || [];
+    w.adthrive.plugin = 'adthrive-ads-manual';
+    w.adthrive.host = 'ads.adthrive.com';var s = d.createElement('script');
+    s.async = true;
+    s.referrerpolicy='no-referrer-when-downgrade';
+    s.src = 'https://' + w.adthrive.host + '/sites/6434363fc11d8059e61106b4/ads.min.js?referrer=' + w.encodeURIComponent(w.location.href) + '&cb=' + (Math.floor(Math.random() * 100) + 1);
+    var n = d.getElementsByTagName('script')[0];
+    n.parentNode.insertBefore(s, n);
+    })(window, document);
+</script>
+<!-- End of AdThrive Head Tag -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-79254642-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-79254642-1');
+    </script>
+
+
+
+    <!-- Google Analytics + OutboundLink + Google Adsense -->
+
+
+    <meta charset="utf-8">
+    <title>Barplot &#124; the R Graph Gallery</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="How to build a barchart with R: from the most basic example to highly customized examples using ggplot2 and base R.">
+    <meta name="keywords" content="Data,Dataviz,Datavisualization,Javascript,R,Bar, Barchart, Barplot">
+    <meta name="author" content="Yan Holtz">
+    <link rel="icon" href="img/logo/R_single_small.png">
+
+    <meta property="og:title" content="Barchart &#124; the R Graph Gallery">
+    <meta property="og:image" content="img/overview_RGG.png">
+    <meta property="og:description" content="How to build a barchart with R: from the most basic example to highly customized examples using ggplot2 and base R.">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+
+
+
+    <!-- Custom styles for this template -->
+    <link href="css/agency.css" rel="stylesheet">
+
+    <!-- JQUERY -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+
+</head>
+
+
+
+<body id="page-top">
+
+
+<!-- THIS ALLOWS TO INSERT THE MENU THAT IS STORED IN A MENU.HTML FILE-->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav"></nav>
+<script>
+$(function(){
+  $("#mainNav").load("html_chunk/menu.html");
+});
+</script>
+
+<!-- THIS ALLOWS TO INSERT THE MODAL OF THE MENU THAT IS STORED IN A MENU_MODAL.HTML FILE-->
+    <div id="modal_menu_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_menu_insertion").load("html_chunk/menu_modal.html");
+      });
+    </script>
+
+    <div id="modal_subscribe_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_subscribe_insertion").load("html_chunk/subscribe_modal.html");
+      });
+    </script>
+
+  <!-- Header -->
+  <header class="masthead" style="padding-top: 150px; padding-bottom: 80px">
+    <div class="textlanding">
+      <h1>Barplot</h1>
+      <hr class="short_hr">
+      <br>
+      <ul class="list-inline social-buttons">
+        <li class="list-inline-item">
+          <a href="https://twitter.com/R_Graph_Gallery">
+            <i class="fa fa-twitter"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://github.com/holtzy">
+            <i class="fa fa-github" style="color: white"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+            <i class="fa fa-linkedin"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.yan-holtz.com">
+            <i class="fa fa-home"></i>
+          </a>
+        </li>
+      </ul>
+      <br><br>
+      <p style="max-width: 700px; margin: auto">Welcome to the <a href="https://www.data-to-viz.com/graph/barplot.html">barplot</a> section
+      of the R graph gallery. A barplot is used to display the relationship between a <u>numeric</u> and a <u>categorical</u> variable. This
+      section also include <u>stacked</u> barplot and <u>grouped</u> barplot where two levels of grouping are shown.</p>
+  </div>
+</header>
+
+
+
+<!-- THIS ALLOWS TO INSERT THE ADVERTISEMENT BANNER THAT IS STORED IN A BANNER.HTML FILE-->
+<div id="position_for_images"> </div>
+<script>
+$(function(){
+  $("#position_for_images").load("html_chunk/images.html");
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<!-- ======================== PORTFOLIO SECTION ============================ -->
+<!-- Images must be 480 x 480, resize them with ./script_reformat_img.sh output_name.png -->
+<section class="bg" id="portfolio" style="padding-top: 10px">
+  <div class="container">
+
+    <div class="mySeryTitle">Step by step - <code>ggplot2</code> and <code>geom_bar()</code></div>
+    <hr>
+    <p><code>ggplot2</code> allows to build barplot thanks to the <code>geom_bar()</code> function. The examples below will guide you through the basics of this tool:</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="218-basic-barplots-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic barplot</p>
+              <hr>
+              <p class="explanation_portfolio">The most basic barplot you can do with geom_bar(), using default settings.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/218-basic-barplots-with-ggplot21.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="218-basic-barplots-with-ggplot2.html#color">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Custom color</p>
+              <hr>
+              <p class="explanation_portfolio">A few examples showing how to custom barplot color.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/218-basic-barplots-with-ggplot22.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="218-basic-barplots-with-ggplot2.html#horiz">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Horizontal barchart</p>
+              <hr>
+              <p class="explanation_portfolio">It makes sense to make your barchart horizontal: group labels are now much easier to read</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/218-basic-barplots-with-ggplot23.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="218-basic-barplots-with-ggplot2.html#width">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Bar width</p>
+              <hr>
+              <p class="explanation_portfolio">You can control bar width using the width argument of geom_bar()</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/218-basic-barplots-with-ggplot24.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="267-reorder-a-variable-in-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Control group order</p>
+              <hr>
+              <p class="explanation_portfolio">Reordering categories in the barchart is a crucial step for an insightful figure: learn how to do it.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/267-reorder-a-variable-in-ggplot2_bar.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="81-barplot-with-variable-width.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Variable width</p>
+              <hr>
+              <p class="explanation_portfolio">A barplot with variable width to represent categories sample size.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/81-barplot-with-variable-width.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="4-barplot-with-error-bar.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Error bars</p>
+              <hr>
+              <p class="explanation_portfolio">How to add error bars on a barplot, and why should be careful about it.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/4-barplot-with-error-bar1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="368-black-and-white-barchart.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Textured black and white barplot</p>
+              <hr>
+              <p class="explanation_portfolio">How to add textures into the bars of a barplot with ggpattern</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/368-black-and-white-barchart-1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="368-black-and-white-barchart.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Black and white barplot</p>
+              <hr>
+              <p class="explanation_portfolio">How to create a simple black and white barplot</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/368-black-and-white-barchart-2.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br><br><br>
+
+    <div class="mySeryTitle">Base R and the <code>barplot()</code> function</code></div>
+    <hr>
+    <p>Basic R can build quality barplots thanks to the <code>barplot()</code> function. Here is a list of examples guiding you through the most common customization you will need.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="208-basic-barplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic</p>
+              <hr>
+              <p class="explanation_portfolio">Most basic usage of the barplot() function.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/208-basic-barplot.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="209-the-options-of-barplot.html#color">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Control color</p>
+              <hr>
+              <p class="explanation_portfolio">How to control barplot color, how to pick a nice color palette.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/209-the-options-of-barplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="209-the-options-of-barplot.html#title">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>General customization</p>
+              <hr>
+              <p class="explanation_portfolio">Title, axis labels, axis limits, and more.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/209-the-options-of-barplot3.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="209-the-options-of-barplot.html#horiz">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Horizontal barplot</p>
+              <hr>
+              <p class="explanation_portfolio">A horizontal version of the barplot, thanks to the horiz argument.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/209-the-options-of-barplot4.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="209-the-options-of-barplot.html#width">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Bar width</p>
+              <hr>
+              <p class="explanation_portfolio">Play with bar width and space between bars.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/209-the-options-of-barplot5.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="209-the-options-of-barplot.html#texture">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Bar texture</p>
+              <hr>
+              <p class="explanation_portfolio">Change bar texture with the density and angle parameters of the barplot function.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/209-the-options-of-barplot6.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="210-custom-barplot-layout.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Axis features</p>
+              <hr>
+              <p class="explanation_portfolio">Change font, color and size of axis labels and titles</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/210-custom-barplot-layout1.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="210-custom-barplot-layout.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Increase margin</p>
+              <hr>
+              <p class="explanation_portfolio">Increase margin size with the mar argument of the par function</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/210-custom-barplot-layout2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="4-barplot-with-error-bar.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Add error bars</p>
+              <hr>
+              <p class="explanation_portfolio">Add error bars on barplot to show confidence interval or standard deviation</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/4-barplot-with-error-bar2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="37-barplot-with-number-of-observation.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Number of obs</p>
+              <hr>
+              <p class="explanation_portfolio">Add number of observation on top of barplot, and other customization</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/37-barplot-with-number-of-observation.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br><br><br>
+
+    <div class="mySeryTitle">Interactive barplot</div>
+    <hr> 
+    <p>
+      Interactivity is a great way to <b>enhance your graphics</b>, and the <a href="package/ggiraph.html">ggiraph</a> package makes it very easy! The following graphic shows what an <b>interactive bar chart</b> can look like. Try hovering over it!
+    </p>
+    <iframe
+      src="HtmlWidget/multiple-ggiraph-6.html"
+      height="750"
+      width="850"
+      style="border: none"
+    ></iframe>
+    <a
+      class="btn btn-secondary"
+      href="414-map-multiple-charts-in-ggiraph.html"
+      >Code</a
+    >
+
+    <br><br><br><br><br><br>
+
+    <div class="mySeryTitle">Interactive mekko chart</div>
+    <hr> 
+    <p>
+      A Mekko chart, also known as a Marimekko chart, is a <b>two-dimensional stacked bar chart</b> where both the height and width of each bar segment represent different data dimensions, making it useful for visualizing categorical data distributions and market share comparisons.
+    </p>
+    <iframe
+      src="HtmlWidget/interactive-mekko-chart.html"
+      height="900"
+      width="900"
+      style="border: none"
+    ></iframe>
+    <a
+      class="btn btn-secondary"
+      href="web-mekko-chart-with-interactivity.html"
+      >Code</a
+    >
+
+ </div>
+</section>
+<!-- ======================================================================= -->
+
+
+
+
+
+<!-- ======================== FROM THE WEB SECTION ============================ -->
+<section class="bg" id="portfolio" style="padding-top: 10px">
+  <div class="container">
+    <div class="mySeryTitle">🌐 From the web</div>
+    <hr>
+    <p>The web is full of astonishing R charts made by awesome bloggers. The <a href="https://www.r-graph-gallery.com">R graph gallery</a> tries to
+      display some of the best creations and explain how their source code works. If you want to display your work here, please drop me a word or even better, submit a <a href="https://github.com/holtzy/R-graph-gallery">Pull Request</a>!
+    </p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-12 portfolio-item">
+        <a class="portfolio-link" href="web-horizontal-barplot-with-labels-the-economist.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Barplot with The Economist's style</p>
+              <hr>
+              <p class="explanation_portfolio">The example is a reproduction of a barplot published in The Economist. The barplot itself is simple, but all the customization going with it to mimick the style are worth a read.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/fromTheWeb/web-horizontal-barplot-with-labels-the-economist-square.png" alt="A customized circular barplot made with R and ggplot2">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-12 portfolio-item">
+        <a class="portfolio-link" href="web-circular-barplot-with-R-and-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Circular barplot with several features per group</p>
+              <hr>
+              <p class="explanation_portfolio">Compare the features of several hiking locations in Washington with a highly customized circular barplot.<br/>A work by Tobias Stalder</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/fromTheWeb/web-circular-barplot-with-R-and-ggplot2-square.png" alt="A customized circular barplot made with R and ggplot2">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-12 portfolio-item">
+        <a class="portfolio-link" href="web-violinplot-with-ggstatsplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>ggStatsPlot</p>
+              <hr>
+              <p class="explanation_portfolio">Compare the distribution of 3 groups using a combination of boxplot and violin plot with ggStatsPlot.<br/><br/>Probably better than a barplot if you have several values per group!</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/fromTheWeb/web-violinplot-with-ggstatsplot-square.png" alt="combination of violin plot and boxplot using ggstatsplot">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-12 portfolio-item">
+        <a class="portfolio-link" href="web-dumbell-chart.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Dumbell chart</p>
+              <hr>
+              <p class="explanation_portfolio">A dumbell chart is a specific type of barplot that allows to compare the value of 2 values.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/web-dumbell-chart-square.png" alt="dumbell chart">
+        </a>
+      </div>
+    </div>
+ </div>
+</section>
+<!-- ======================================================================= -->
+
+
+
+
+<!-- ============================ RELATED SECTION ============================ -->
+<section class="bg-light" id="portfolio_landing" style="padding-top: 30px; padding-bottom: 30px; margin-top: 100px;">
+
+<div class="container">
+
+  <p class="mySeryTitle">Related chart types</p>
+  <hr>
+  <div class="row">
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link"  href="barplot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Bar150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Barplot</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link"  href="spider-or-radar-chart.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Spider150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Spider / Radar</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link"  href="wordcloud.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Wordcloud150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Wordcloud</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link"  href="parallel-plot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Parallel1150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Parallel</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link"  href="lollipop-plot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Lollipop150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Lollipop</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item ">
+      <a class="portfolio-link" href="circular-barplot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/CircularBarplot150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Circular Barplot</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+
+
+
+
+
+<!-- ============================ CONTACT SECTION ============================ -->
+
+<!-- ANCHOR -->
+<a name="contactanchor"></a>
+
+<section id="contact" class="bg" style="background-color: white"></section>
+
+<!-- THIS ALLOWS TO INSERT THE CONTACT CHUNK THAT IS STORED IN A CONTACT.HTML FILE-->
+<script>
+$(function(){
+  $("#contact").load("html_chunk/contact.html");
+});
+</script>
+
+
+
+
+
+<!-- ============================ FOOTER SECTION ============================ -->
+
+    <!-- AdThrive Footer Code Start-->
+    <script type="text/javascript" async src="https://btloader.com/tag?o=5698917485248512&upapi=true&domain=r-graph-gallery.com"></script>
+    <script>!function(){"use strict";var e;e=document,function(){var t,n;function r(){var t=e.createElement("script");t.src="https://cafemedia-com.videoplayerhub.com/galleryplayer.js",e.head.appendChild(t)}function a(){var t=e.cookie.match("(^|[^;]+)\s*__adblocker\s*=\s*([^;]+)");return t&&t.pop()}function c(){clearInterval(n)}return{init:function(){var e;"true"===(t=a())?r():(e=0,n=setInterval((function(){100!==e&&"false" !== t || c(), "true" === t && (r(), c()), t = a(), e++}), 50))}}}().init()}();</script>
+    <!-- AdThrive Footer Code End -->
+
+
+
+<footer class="bg-light" id="myFooter"></footer>
+
+<!-- THIS ALLOWS TO INSERT THE FOOTER THAT IS STORED IN A FOOTER.HTML FILE-->
+<script>
+$(function(){
+  $("#myFooter").load("html_chunk/footer.html");
+});
+</script>
+
+<!-- ============================ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =============== JAVASCRIPT SECTION =============== -->
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+
+
+
+
+    <!-- Custom scripts for this template -->
+    <script src="js/agency.min.js"></script>
+
+
+
+
+
+
+<!--============================== -->
+
+
+
+  </body>
+
+</html>

@@ -1,0 +1,357 @@
+---
+title: "Network Analysis with **igraph**"
+logo: "igraph"
+descriptionMeta: "This post explains how to perform network analysis and visualization using the igraph package in R. It provides several reproducible examples with explanation and R code."
+descriptionTop: "The `igraph` package in R is a powerful tool for **network analysis and visualization**. It provides a wide range of functions for creating, manipulating, and analyzing graphs and networks.<br/>This post showcases the **key features** of `igraph` and provides a set of **graph examples** using the package."
+documentationLink: "r.igraph.org/"
+output:
+  html_document:
+      self_contained: false    
+      mathjax: default
+      lib_dir: libs
+      template: template-pkg-post.html
+      toc: TRUE
+      toc_float: TRUE
+      toc_depth: 2
+      df_print: "paged"
+---
+
+```{r global options, include = FALSE}
+knitr::opts_chunk$set(warning = FALSE, message = FALSE, fig.align = "center")
+```
+
+<div class="container">
+
+# Quick start
+***
+The `igraph` package in R is a comprehensive toolkit for **network analysis and visualization**. It provides functionality for creating, manipulating, and analyzing various types of graphs and networks.
+
+<div class = "row">
+
+<div class = "col-md-5  col-sm-12 align-self-center">
+
+It offers a wide range of **algorithms** and **visualization techniques** for working with network data.
+
+✍️ **author** &rarr; Gábor Csárdi, Kirill Müller
+
+📘 **documentation** &rarr; [igraph.org](https://r.igraph.org/)
+
+⭐️ *more than 500 stars on github*
+</div>
+
+<div class = "col-md-7  col-sm-12">
+```{r, echo=FALSE, out.width = "85%", fig.align='center'}
+library(igraph)
+# Create a simple graph
+g <- make_ring(10)
+# Plot the graph
+plot(g, vertex.size = 30, vertex.label = 1:10, vertex.color = "lightblue", edge.arrow.size = 0.5)
+```
+</div>
+</div>
+
+# Installation
+***
+To get started with `igraph`, you can install it directly from CRAN using the `install.packages` function:
+
+```{r eval=FALSE}
+install.packages("igraph")
+```
+
+# Vocabulary
+***
+
+Key components of a graph in `igraph`:
+
+- **Vertex (Node)**: Basic unit of a graph (e.g., a person in a social network)
+- **Edge (Link)**: Connection between two vertices (e.g., a friendship)
+- **Directed Edge**: One-way connection (e.g., following on Twitter/X)
+- **Undirected Edge**: Two-way connection (e.g., Facebook friendship)
+- **Weighted Edge**: Edge with a numerical value (e.g., distance between cities)
+- **Degree**: Number of edges connected to a vertex
+- **Path**: Sequence of edges connecting two vertices
+- **Subgraph**: Smaller graph within a larger graph
+- **Connected Component**: Subgraph where all vertices are connected
+
+
+# Create a graph object
+***
+
+The `igraph` package offers 3 different ways to create a graph object:
+
+- **Adjacency Matrix**: A square matrix where rows and columns represent vertices, and values represent edge weights
+- **Incidence Matrix**: A matrix where rows represent vertices and columns represent edges
+- **Edge List**: A data frame with two columns (from and to) representing edges
+
+```{r}
+library(igraph)
+set.seed(1)
+
+# Create a graph from an adjacency matrix
+data <- matrix(sample(0:2, 25, replace = TRUE), nrow = 5)
+colnames(data) <- rownames(data) <- LETTERS[1:5]
+network <- graph_from_adjacency_matrix(data)
+
+# Create a graph from an incidence matrix
+data <- matrix(sample(0:2, 15, replace = TRUE), nrow = 3)
+colnames(data) <- letters[1:5]
+rownames(data) <- LETTERS[1:3]
+network <- graph_from_incidence_matrix(data)
+
+# Create a graph from an edge list
+links <- data.frame(
+  source = c("A", "A", "A", "A", "A", "F", "B"),
+  target = c("B", "B", "C", "D", "F", "A", "E")
+)
+network <- graph_from_data_frame(d = links, directed = F)
+```
+
+
+<a
+class="btn btn-secondary btn-md text-uppercase"
+href = "../257-input-formats-for-network-charts.html"
+>Learn more about how to create a graph object</a
+>
+
+```{r}
+# Plot the graph
+plot(network)
+```
+
+
+# Key features
+***
+
+<br>
+
+## &rarr; Creating Graphs
+
+You can create graphs using various functions like `make_graph()`, `sample_gnm()`, or `graph_from_edgelist()`.
+
+Example:
+
+- `sample_gnm(10, 20)` creates a **random graph** with 10 vertices and 20 edges
+- The resulting graph is visualized using `plot(g)`
+
+
+```{r}
+# Create a random graph
+g <- sample_gnm(10, 20)
+plot(g)
+```
+
+<br>
+
+## &rarr; Community Detection
+
+You can detect communities in networks using various algorithms.
+
+Example:
+
+- `cluster_louvain(g)` applies the **Louvain community detection** algorithm to the graph
+- `plot(comm, g)` **visualizes the graph** with nodes colored by their detected communities
+
+
+```{r}
+# Detect communities using the Louvain method
+comm <- cluster_louvain(g)
+plot(comm, g)
+```
+
+<br>
+
+## &rarr; Graph Layouts
+
+`igraph` offers various layout algorithms for visualizing graphs.
+
+Example:
+
+- `layout_with_fr(g)` computes a **force-directed layout** for the graph
+- The layout is then used in `plot(g, layout = layout)` to visualize the graph
+
+```{r}
+# Use a force-directed layout
+layout <- layout_with_fr(g)
+plot(g, layout = layout)
+```
+
+
+<a
+class="btn btn-secondary btn-md text-uppercase"
+href = "../247-network-chart-layouts.html"
+>Discover more layouts</a
+>
+
+<br>
+
+## Customizing Graph Appearance
+
+- We create a **scale-free** network using `sample_pa()`
+- Vertex sizes are set **proportional** to their degrees
+- Vertex colors are assigned **based on degree** using a rainbow palette
+- Edge widths are set based on **edge betweenness centrality**
+- The graph is plotted with **curved edges** and **without vertex labels**
+
+
+```{r}
+# Create a scale-free network
+g <- sample_pa(100, power = 1, m = 1, directed = FALSE)
+
+# Customize the graph appearance
+V(g)$size <- degree(g) * 2 # Vertex size based on degree
+V(g)$color <- rainbow(100)[cut(degree(g), breaks = 100)] # Vertex color based on degree
+E(g)$width <- edge_betweenness(g) * 0.03 # Edge width based on betweenness
+
+# Plot the customized graph
+plot(g,
+  vertex.label = NA, # Remove vertex labels
+  edge.curved = 0.2, # Add curve to edges
+  layout = layout_with_fr(g)
+)
+```
+
+
+<a
+class="btn btn-secondary btn-md text-uppercase"
+href = "../248-igraph-plotting-parameters.html"
+>Learn more about customizing igraph plots</a
+>
+
+<br>
+
+## Visualizing Weighted Graphs
+
+Explanation:
+
+
+- We create a **weighted graph** from a data frame of edges
+- Edge widths in the plot are **proportional** to their weights
+- Vertices are arranged in a **circular layout**
+
+```{r}
+# Create a weighted graph
+edges <- data.frame(
+  from = sample(1:10, 20, replace = TRUE),
+  to = sample(1:10, 20, replace = TRUE),
+  weight = runif(20)
+)
+g <- graph_from_data_frame(edges, directed = FALSE)
+
+# Plot the weighted graph
+plot(g,
+  edge.width = E(g)$weight * 8, # Edge width based on weight
+  vertex.size = 20,
+  vertex.color = "lightblue",
+  vertex.label.color = "black",
+  edge.color = "gray50",
+  layout = layout_in_circle(g)
+)
+```
+
+
+<a
+class="btn btn-secondary btn-md text-uppercase"
+href = "../249-igraph-network-map-a-color.html"
+>Learn more about visualizing weighted graphs</a
+>
+
+<br>
+
+## Interactive Graph Visualization
+
+For interactive graph visualization, you can use the `visNetwork` package, which integrates well with `igraph`:
+
+- We create a graph using `sample_pa()`
+- Node and edge data are prepared for `visNetwork`
+- The interactive visualization allows zooming, panning, and node selection
+
+```{r}
+library(visNetwork)
+
+# Create a graph
+g <- sample_pa(50, power = 1, m = 1, directed = FALSE)
+
+# Prepare node and edge data
+nodes <- data.frame(
+  id = 1:vcount(g),
+  label = 1:vcount(g),
+  size = degree(g) * 3
+)
+edges <- as_data_frame(g, what = "edges")
+
+# Create an interactive visualization
+interative_graph <- visNetwork(nodes, edges) %>%
+  visIgraphLayout() %>%
+  visOptions(highlightNearest = TRUE, nodesIdSelection = TRUE)
+
+htmltools::save_html(interative_graph, "../HtmlWidget/interactive-network.html")
+```
+
+<center><iframe src="../HtmlWidget/interactive-network.html" height="500" width="100%" style="border:none;"></iframe></center>
+
+<br>
+
+# Going further
+
+<br>
+
+## &rarr; Graph Analysis
+
+`igraph` provides numerous functions for analyzing graph properties.
+
+Example:
+
+- `degree(g)` calculates the **degree centrality** for each vertex in the graph (number of connections each vertex has)
+
+```{r}
+# Calculate degree centrality
+deg <- degree(g)
+print(deg)
+```
+
+<br>
+
+## &rarr; Graph Algorithms
+
+`igraph` offers a wide range of graph algorithms for various tasks.
+
+Example:
+
+- `shortest_paths(g, from = 1)` calculates the **shortest paths** from vertex 1 to all other vertices in the graph
+
+```{r}
+# Calculate shortest paths
+shortest <- shortest_paths(g, from = 1)
+print(shortest$vpath[1:5])
+```
+
+<br>
+
+## &rarr; Community Detection
+
+You can use different community detection algorithms to identify groups of vertices in a graph.
+
+Example:
+
+- `cluster_edge_betweenness(g)` applies the **edge betweenness community detection** algorithm to the graph
+
+```{r}
+# Detect communities using edge betweenness
+comm <- cluster_edge_betweenness(g)
+print(comm)
+```
+
+<br>
+
+<br><br>
+
+# Gallery of igraph examples
+***
+
+The Gallery is filled with **chart examples** that uses `igraph`! Browse them below:
+
+<section class=bg id=portfolio style=padding-top:10px> <div class=container> <div class=row id=portfolio-items> <div class="portfolio-item col-sm-6 col-md-4"><a class=portfolio-link href=../247-network-chart-layouts.html> <div class=portfolio-hover> <div class=portfolio-hover-content> <p>Network layout</p> <hr> <p class=explanation_portfolio>Discover the different layout possibles</p> </div> </div><img alt="igraph different layout" class="img-fluid imgOfPortfolio" src=../img/graph/247-network-chart-layouts.png> </a></div> <div class="portfolio-item col-sm-6 col-md-4"><a class=portfolio-link href=../248-igraph-plotting-parameters.html> <div class=portfolio-hover> <div class=portfolio-hover-content> <p>Customize style</p> <hr> <p class=explanation_portfolio>Learn how to customize your igraph plots</p> </div> </div><img alt="" class="img-fluid imgOfPortfolio" src=../img/graph/248-igraph-plotting-parameters.png> </a></div> <div class="portfolio-item col-sm-6 col-md-4"><a class=portfolio-link href=../249-igraph-network-map-a-color.html> <div class=portfolio-hover> <div class=portfolio-hover-content> <p>Colors</p> <hr> <p class=explanation_portfolio>Discover how to change the colors of your igraph plots</p> </div> </div><img alt="" class="img-fluid imgOfPortfolio" src=../img/graph/249-igraph-network-map-a-color.png> </a></div> <div class="portfolio-item col-sm-6 col-md-4"><a class=portfolio-link href=../251-network-with-node-size-based-on-edges-number.html> <div class=portfolio-hover> <div class=portfolio-hover-content> <p>Node size</p> <hr> <p class=explanation_portfolio>Custom node size in your igraph plot</p> </div> </div><img alt="" class="img-fluid imgOfPortfolio" src=../img/graph/251-network-with-node-size-based-on-edges-number.png> </a></div> <div class="portfolio-item col-sm-6 col-md-4"><a class=portfolio-link href=../257-input-formats-for-network-charts.html> <div class=portfolio-hover> <div class=portfolio-hover-content> <p>Input format</p> <hr> <p class=explanation_portfolio>Learn what are the right input format for an igraph chart</p> </div> </div><img alt="" class="img-fluid imgOfPortfolio" src=../img/graph/257-input-formats-for-network-charts.png> </a></div> </div> </div> </section>
+
+
+<!-- Close container -->
+</div>

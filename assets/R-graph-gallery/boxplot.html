@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+  <!-- Google Analytics + AdThrive -->
+
+<!-- AdThrive Head Tag Manual -->
+<script data-no-optimize="1" data-cfasync="false">
+    (function(w, d) {
+    w.adthrive = w.adthrive || {};
+    w.adthrive.cmd = w.
+    adthrive.cmd || [];
+    w.adthrive.plugin = 'adthrive-ads-manual';
+    w.adthrive.host = 'ads.adthrive.com';var s = d.createElement('script');
+    s.async = true;
+    s.referrerpolicy='no-referrer-when-downgrade';
+    s.src = 'https://' + w.adthrive.host + '/sites/6434363fc11d8059e61106b4/ads.min.js?referrer=' + w.encodeURIComponent(w.location.href) + '&cb=' + (Math.floor(Math.random() * 100) + 1);
+    var n = d.getElementsByTagName('script')[0];
+    n.parentNode.insertBefore(s, n);
+    })(window, document);
+</script>
+<!-- End of AdThrive Head Tag -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-79254642-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-79254642-1');
+    </script>
+
+
+    <meta charset="utf-8">
+    <title>Boxplot &#124; the R Graph Gallery</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="A collection of boxplots produced with R. Reproducible code provided and focus on ggplot2 and the tidyverse.">
+    <meta name="keywords" content="Data,Dataviz,Datavisualization,R,tidyverse,ggplot2,geom_boxplot,boxplot">
+    <meta name="author" content="Yan Holtz">
+    <link rel="icon" href="img/logo/R_single_small.png">
+
+    <meta property="og:title" content="Boxplot &#124; the R Graph Gallery">
+    <meta property="og:image" content="img/overview_RGG.png">
+    <meta property="og:description" content="A collection of boxplots produced with R. Reproducible code provided and focus on ggplot2 and the tidyverse.">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- Custom styles for this template -->
+    <link href="css/agency.css" rel="stylesheet">
+
+    <!-- JQUERY -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+
+</head>
+
+
+
+<body id="page-top">
+
+
+<!-- THIS ALLOWS TO INSERT THE MENU THAT IS STORED IN A MENU.HTML FILE-->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav"></nav>
+<script>
+$(function(){
+  $("#mainNav").load("html_chunk/menu.html");
+});
+</script>
+
+<!-- THIS ALLOWS TO INSERT THE MODAL OF THE MENU THAT IS STORED IN A MENU_MODAL.HTML FILE-->
+    <div id="modal_menu_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_menu_insertion").load("html_chunk/menu_modal.html");
+      });
+    </script>
+
+    <div id="modal_subscribe_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_subscribe_insertion").load("html_chunk/subscribe_modal.html");
+      });
+    </script>
+
+  <!-- Header -->
+  <header class="masthead" style="padding-top: 150px; padding-bottom: 80px">
+    <div class="textlanding">
+      <h1>Boxplot</h1>
+      <hr class="short_hr">
+      <br>
+      <ul class="list-inline social-buttons">
+        <li class="list-inline-item">
+          <a href="https://twitter.com/R_Graph_Gallery">
+            <i class="fa fa-twitter"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://github.com/holtzy">
+            <i class="fa fa-github" style="color: white"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+            <i class="fa fa-linkedin"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.yan-holtz.com">
+            <i class="fa fa-home"></i>
+          </a>
+        </li>
+      </ul>
+      <br><br>
+      <p style="max-width: 700px; margin: auto">This is the <a href="https://www.data-to-viz.com/caveat/boxplot.html">boxplot</a> section of
+        the gallery. If you want to know more about this kind of chart, visit <a href="https://www.data-to-viz.com/caveat/boxplot.html">data-to-viz.com</a>. If you're
+        looking for a simple way to implement it in R or <a href="https://www.r-graph-gallery.com/ggplot2-package.html">ggplot2</a>, pick an example below.</p>
+  </div>
+</header>
+
+
+
+<!-- THIS ALLOWS TO INSERT THE ADVERTISEMENT BANNER THAT IS STORED IN A BANNER.HTML FILE-->
+<div id="position_for_images"> </div>
+<script>
+$(function(){
+  $("#position_for_images").load("html_chunk/images.html");
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<!-- ======================== PORTFOLIO SECTION ============================ -->
+<!-- Images must be 480 x 480, resize them with ./script_reformat_img.sh output_name.png -->
+<section class="bg" id="portfolio" style="padding-top: 10px">
+  <div class="container">
+
+    <!-- Boxplot img -->
+    <center><img src="img/other/boxplot_explanation.png" width="70%"></img></center>
+    <center><p><i>Anatomy of a boxplot - <a href="https://www.data-to-viz.com/caveat/boxplot.html">Explanation</a> - <a href="https://www.leansigmacorporation.com/box-plot-with-minitab/">Image source</a></i></p></center>
+    <br><br>
+
+    <div class="mySeryTitle">Warning</div>
+    <hr>
+    <p><a href="https://www.data-to-viz.com/caveat/boxplot.html">Boxplot</a> is probably the most commonly used chart type to compare distribution of several groups. However, you should keep in mind that data <u>distribution is hidden</u> behind each box. For instance, a normal distribution could look exactly the same as a bimodal distribution. Please read <a href="https://www.data-to-viz.com/caveat/boxplot.html">more explanation</a> on this matter, and consider a <a href="violin.html">violin plot</a> or a <a href="ridgeline-plot.html">ridgline chart</a> instead.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="89-box-and-scatter-plot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Basic boxplot</p>
+              <hr>
+              <p class="explanation_portfolio">The basic boxplot hides information: how does the underlying distribution look like? What are the category sample sizes?</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/89-box-and-scatter-plot-with-ggplot22.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="89-box-and-scatter-plot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Add individual observation</p>
+              <hr>
+              <p class="explanation_portfolio">See how low group C sample size actually is?</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/89-box-and-scatter-plot-with-ggplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="89-box-and-scatter-plot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Violin plot</p>
+              <hr>
+              <p class="explanation_portfolio">See group B? It would be a shame to miss out this bimodal distribution.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/89-box-and-scatter-plot-with-ggplot23.png" alt="">
+        </a>
+      </div>
+    </div>
+    <br><br>
+
+
+    <div class="mySeryTitle">Ggplot2</div>
+    <hr>
+    <p>Boxplot are built thanks to the <code>geom_boxplot()</code> geom of <code>ggplot2</code>. See its basic usage on the <a href="262-basic-boxplot-with-ggplot2.html">first example</a> below. Note that <a href="267-reorder-a-variable-in-ggplot2.html">reordering groups</a> is an important step to get a more insightful figure. Also, showing individual data points with <a href="">jittering</a> is a good way to avoid hiding the underlying distribution.</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="262-basic-boxplot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic boxplot</p>
+              <hr>
+              <p class="explanation_portfolio">The most basic boxplot you do using ggplot2.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/262-basic-boxplot-with-ggplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="263-ggplot2-boxplot-parameters.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>geom_boxplot() options</p>
+              <hr>
+              <p class="explanation_portfolio">An overview of the boxplot options offered by ggplot2 to custom chart appearance.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/263-ggplot2-boxplot-parameters.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="267-reorder-a-variable-in-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Control group order</p>
+              <hr>
+              <p class="explanation_portfolio">Changing group order in a boxplot is a crucial step. Learn why and discover 3 methods to do so.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/267-reorder-a-variable-in-ggplot2_box.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="264-control-ggplot2-boxplot-colors.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Control color</p>
+              <hr>
+              <p class="explanation_portfolio">Several examples showing most usual color customization: uniform, discrete, using colorBrewer, Viridis and more.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/264-control-ggplot2-boxplot-colors.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="264-control-ggplot2-boxplot-colors.html#highlight">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Highlight a group</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to highlight a group on your chart to convey your message more efficiently.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/264-control-ggplot2-boxplot-colors2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="265-grouped-boxplot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Grouped boxplot</p>
+              <hr>
+              <p class="explanation_portfolio">A grouped boxplot displays the distribution of several categories organized in groups and subgroups</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/265-grouped-boxplot-with-ggplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="265-grouped-boxplot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Faceting in boxplot</p>
+              <hr>
+              <p class="explanation_portfolio">An alternative to grouped boxplot where each group or each subgroup is displayed in a distinct panel.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/265-grouped-boxplot-with-ggplot22.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="266-ggplot2-boxplot-with-variable-width.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Variable width</p>
+              <hr>
+              <p class="explanation_portfolio">It is possible to make the box widths proportionnal to category sample size. </p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/266-ggplot2-boxplot-with-variable-width.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="268-ggplot2-boxplot-from-continuous-variable.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot from continuous variable.</p>
+              <hr>
+              <p class="explanation_portfolio">how to build a boxplot with ggplot2 where categories are actually bins of a numeric variable.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/268-ggplot2-boxplot-from-continuous-variable.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="269-ggplot2-boxplot-with-average-value.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Add mean value.</p>
+              <hr>
+              <p class="explanation_portfolio">Explaines how to add mean value on top of boxplot. (remember boxplot displays the median, not the mean).</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/269-ggplot2-boxplot-with-average-value.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="89-box-and-scatter-plot-with-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Add individual observation</p>
+              <hr>
+              <p class="explanation_portfolio">Boxplot downside is to hide information. You can reveal box underlying distribution showing individual observations with jitter.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/89-box-and-scatter-plot-with-ggplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="277-marginal-histogram-for-ggplot2.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Marginal distribution</p>
+              <hr>
+              <p class="explanation_portfolio">Add marginal distribution around your scatterplot with ggExtra and the ggMarginal function.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/277-marginal-histogram-for-ggplot2Box.png" alt="">
+        </a>
+      </div>
+    </div>
+
+
+    <br><br><br>
+    <div class="mySeryTitle">Basic R</div>
+    <hr>
+    <p>Build boxplot with base R is totally doable thanks to the <code>boxplot()</code> function. Here are a few examples of its use:</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="82-boxplot-on-top-of-histogram.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot on top of histogram</p>
+              <hr>
+              <p class="explanation_portfolio">How to add a boxplot on top of a histogram.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/82-boxplot-on-top-of-histogram.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="23-add-colors-to-specific-groups-of-a-boxplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with custom colors</p>
+              <hr>
+              <p class="explanation_portfolio">Color specific groups in this base R boxplot using ifelse statement.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/23-add-colors-to-specific-groups-of-a-boxplot.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="70-boxplot-with-categories-on-multiple-lines.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>X axis labels on several lines</p>
+              <hr>
+              <p class="explanation_portfolio">How to display the X axis labels on several lines: an application to boxplot to show sample size of each group.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/70-boxplot-with-categories-on-multiple-lines.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="96-boxplot-with-jitter.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with jitter</p>
+              <hr>
+              <p class="explanation_portfolio">Show individual observations on top of boxes, with jittering to avoid dot overlap.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/96-boxplot-with-jitter.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="9-ordered-boxplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Order categories by median</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to reorder categories using increasing median.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/9-ordered-boxplot.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="22-order-boxplot-labels-by-names.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with specific order</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to reorder categories with a specific order.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/22-order-boxplot-labels-by-names.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="9-ordered-boxplot.html#grouped">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Grouped and ordered boxplot</p>
+              <hr>
+              <p class="explanation_portfolio">How to build a grouped boxplot (groups & subgroups) and order it by increasing median.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/9-ordered-boxplot2.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="24-boxplot-with-variable-width.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with variable width</p>
+              <hr>
+              <p class="explanation_portfolio">Make box size proportional to category sample size.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/24-boxplot-with-variable-width.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="26-add-text-over-a-boxplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with labels on top</p>
+              <hr>
+              <p class="explanation_portfolio">Add labels on top of each category to display custom information like category sample size.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/26-add-text-over-a-boxplot.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="84-tukey-test.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Tukey test</p>
+              <hr>
+              <p class="explanation_portfolio">Tukey test compares the mean of all pairs of category. Here is how to perform it and represent its result on a boxplot.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/84-tukey-test.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="73-box-style-with-the-bty-function.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Box type around plot</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how the bty argument of the par() function allows to custom the box around base R plot.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/73-box-style-with-the-bty-function.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="75-split-screen-with-layout.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Split plot window with layout()</p>
+              <hr>
+              <p class="explanation_portfolio">Layout() divides the device up into as many rows and columns as need, with custom proportions.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/75-split-screen-with-layout.png" alt="">
+        </a>
+      </div>
+    </div>
+ </div>
+</section>
+
+
+<!-- ======================================================================= -->
+
+
+
+
+
+
+
+
+<!-- ======================== FROM THE WEB SECTION ============================ -->
+<section class="bg" id="portfolio" style="padding-top: 10px">
+  <div class="container">
+    <div class="mySeryTitle">🌐 From the web</div>
+    <hr>
+    <p>The web is full of astonishing R charts made by awesome bloggers. The <a href="https://www.r-graph-gallery.com">R graph gallery</a> tries to
+      display some of the best creations and explain how their source code works. If you want to display your work here, please drop me a word or even better, submit a <a href="https://github.com/holtzy/R-graph-gallery">Pull Request</a>!
+    </p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="web-violinplot-with-ggstatsplot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>ggStatsPlot</p>
+              <hr>
+              <p class="explanation_portfolio">Compare the distribution of 3 groups using a combination of boxplot and violin plot with ggStatsPlot.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/fromTheWeb/web-violinplot-with-ggstatsplot-square.png" alt="combination of violin plot and boxplot using ggstatsplot">
+        </a>
+      </div>
+    </div>
+ </div>
+</section>
+<!-- ======================================================================= -->
+
+
+
+
+
+
+
+
+<!-- ============================ RELATED SECTION ============================ -->
+<section class="bg-light" id="portfolio_landing" style="padding-top: 30px; padding-bottom: 30px; margin-top: 100px;">
+
+<div class="container">
+
+  <p class="mySeryTitle">Related chart types</p>
+  <hr>
+  <div class="row">
+    <div class="col-md-2 col-sm-4 portfolio-item" >
+      <a class="portfolio-link"  href="violin.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Violin150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Violin</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="density-plot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Density150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Density</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link" href="histogram.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Histogram150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Histogram</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="boxplot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Box1150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Boxplot</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="ridgeline-plot.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Joyplot150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Ridgeline</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+
+
+
+
+<!-- ============================ CONTACT SECTION ============================ -->
+
+<!-- ANCHOR -->
+<a name="contactanchor"></a>
+
+<section id="contact" class="bg" style="background-color: white"></section>
+
+<!-- THIS ALLOWS TO INSERT THE CONTACT CHUNK THAT IS STORED IN A CONTACT.HTML FILE-->
+<script>
+$(function(){
+  $("#contact").load("html_chunk/contact.html");
+});
+</script>
+
+
+
+
+
+
+<!-- ============================ FOOTER SECTION ============================ -->
+
+    <!-- AdThrive Footer Code Start-->
+    <script type="text/javascript" async src="https://btloader.com/tag?o=5698917485248512&upapi=true&domain=r-graph-gallery.com"></script>
+    <script>!function(){"use strict";var e;e=document,function(){var t,n;function r(){var t=e.createElement("script");t.src="https://cafemedia-com.videoplayerhub.com/galleryplayer.js",e.head.appendChild(t)}function a(){var t=e.cookie.match("(^|[^;]+)\s*__adblocker\s*=\s*([^;]+)");return t&&t.pop()}function c(){clearInterval(n)}return{init:function(){var e;"true"===(t=a())?r():(e=0,n=setInterval((function(){100!==e&&"false" !== t || c(), "true" === t && (r(), c()), t = a(), e++}), 50))}}}().init()}();</script>
+    <!-- AdThrive Footer Code End -->
+
+
+
+<footer class="bg-light" id="myFooter"></footer>
+
+<!-- THIS ALLOWS TO INSERT THE FOOTER THAT IS STORED IN A FOOTER.HTML FILE-->
+<script>
+$(function(){
+  $("#myFooter").load("html_chunk/footer.html");
+});
+</script>
+
+<!-- ============================ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =============== JAVASCRIPT SECTION =============== -->
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+
+    <!-- Custom scripts for this template -->
+    <script src="js/agency.min.js"></script>
+
+
+
+
+
+
+<!--============================== -->
+
+
+
+  </body>
+
+</html>

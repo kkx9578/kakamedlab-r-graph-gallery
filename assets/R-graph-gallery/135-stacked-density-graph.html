@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Analytics + AdThrive -->
+
+    <!-- AdThrive Head Tag Manual -->
+    <script data-no-optimize="1" data-cfasync="false">
+      (function (w, d) {
+        w.adthrive = w.adthrive || {};
+        w.adthrive.cmd = w.adthrive.cmd || [];
+        w.adthrive.plugin = "adthrive-ads-manual";
+        w.adthrive.host = "ads.adthrive.com";
+        var s = d.createElement("script");
+        s.async = true;
+        s.referrerpolicy = "no-referrer-when-downgrade";
+        s.src =
+          "https://" +
+          w.adthrive.host +
+          "/sites/6434363fc11d8059e61106b4/ads.min.js?referrer=" +
+          w.encodeURIComponent(w.location.href) +
+          "&cb=" +
+          (Math.floor(Math.random() * 100) + 1);
+        var n = d.getElementsByTagName("script")[0];
+        n.parentNode.insertBefore(s, n);
+      })(window, document);
+    </script>
+    <!-- End of AdThrive Head Tag -->
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-79254642-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "UA-79254642-1");
+    </script>
+
+    <!-- Google Analytics + OutboundLink + Google Adsense -->
+
+    <meta charset="utf-8" />
+    <title>Density chart with several groups &#8211; the R Graph Gallery</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="generator" content="pandoc" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="How to build a density chart when several groups are available: multi density plot, stacked density plot and use of small multiples examples with ggplot2 code snippets."
+    />
+    <meta
+      name="keywords"
+      content="R,ggplot2,tidyverse,Example,Data,Dataviz,Datavisualization,Plot,Chart,Graph,Learning,Caveat,Pitfall,Mistake"
+    />
+    <meta name="author" content="Yan Holtz" />
+    <link rel="icon" href="img/logo/R_single_small.png" />
+
+    <!-- Control appearance when shared by social media -->
+    <meta property="og:title" content="Density chart with several groups" />
+    <meta
+      property="og:image"
+      content="https://www.r-graph-gallery.com/img/overview_RGG.png"
+    />
+    <meta
+      property="og:description"
+      content="How to build a density chart when several groups are available: multi density plot, stacked density plot and use of small multiples examples with ggplot2 code snippets."
+    />
+    <meta
+      property="og:url"
+      content="https://www.r-graph-gallery.com/density_mirror_ggplot2.html"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom fonts for this template -->
+    <link
+      href="vendor/font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- Custom styles for this template -->
+    <link href="css/agency.css" rel="stylesheet" />
+
+    <!-- JQUERY -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+  </head>
+
+  <body data-spy="scroll" data-target="#myScrollspy" data-offset="1">
+    <!-- THIS ALLOWS TO INSERT THE MENU THAT IS STORED IN A MENU.HTML FILE-->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav"></nav>
+    <script>
+      $(function () {
+        $("#mainNav").load("html_chunk/menu.html");
+      });
+    </script>
+
+    <!-- THIS ALLOWS TO INSERT THE MODAL OF THE MENU THAT IS STORED IN A MENU_MODAL.HTML FILE-->
+    <div id="modal_menu_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_menu_insertion").load("html_chunk/menu_modal.html");
+      });
+    </script>
+
+    <div id="modal_subscribe_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_subscribe_insertion").load("html_chunk/subscribe_modal.html");
+      });
+    </script>
+
+    <!-- Header = Title in big + social media Icon + quick description -->
+    <header class="masthead" style="padding-bottom: 30px">
+      <div class="textlanding">
+        <center><h1>Density chart with several groups</h1></center>
+        <hr class="short_hr" />
+        <br />
+        <ul class="list-inline social-buttons">
+          <li class="list-inline-item">
+            <a href="https://twitter.com/R_Graph_Gallery">
+              <i class="fa fa-twitter"></i>
+            </a>
+          </li>
+          <li class="list-inline-item social-buttons">
+            <a href="https://github.com/holtzy">
+              <i class="fa fa-github" style="color: white"></i>
+            </a>
+          </li>
+          <li class="list-inline-item social-buttons">
+            <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+              <i class="fa fa-linkedin"></i>
+            </a>
+          </li>
+          <li class="list-inline-item social-buttons">
+            <a href="https://www.yan-holtz.com">
+              <i class="fa fa-home"></i>
+            </a>
+          </li>
+        </ul>
+        <center>
+          <p style="max-width: 600px; margin-top: 40px">
+            A
+            <a href="https://www.data-to-viz.com/graph/density.html"
+              >density plot</a
+            >
+            is a representation of the distribution of a numeric variable.
+            Comparing the distribution of several variables with density charts
+            is possible. Here are a few examples with their
+            <a href="ggplot2-package.html">ggplot2</a> implementation.
+          </p>
+        </center>
+        <div style="text-align: center">
+          <a
+            class="btn btn-secondary btn-xl text-uppercase js-scroll-trigger"
+            href="density-plot.html"
+            >Density Section</a
+          >
+          <a
+            class="btn btn-secondary btn-xl text-uppercase js-scroll-trigger"
+            href="https://www.data-to-viz.com/story/OneNumOneCatSeveralObs.html"
+            >Comparing distributions</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- THIS ALLOWS TO INSERT THE ADVERTISEMENT BANNER THAT IS STORED IN A BANNER.HTML FILE-->
+    <div id="position_for_images"></div>
+    <script>
+      $(function () {
+        $("#position_for_images").load("html_chunk/images.html");
+      });
+    </script>
+
+    <!-- STYLE for chart pages but not the rest of tthe website -->
+    <style>
+      img {
+        margin-top: 20px;
+      }
+    </style>
+
+    <div class="container">
+      <h1 id="multi-density-chart">Multi density chart</h1>
+      <hr />
+      <div class="row">
+        <div class="col-md-5 col-sm-12 align-self-center">
+          <p>
+            A multi density chart is a
+            <a href="density-plot.html">density chart</a> where several groups
+            are represented. It allows to compare their distribution. The issue
+            with this kind of chart is that it gets easily <u>cluttered</u>:
+            groups overlap each other and the figure gets unreadable.
+          </p>
+          <p>
+            An easy workaround is to use <u>transparency</u>. However, it won’t
+            solve the issue completely and is is often better to consider the
+            examples suggested further in this document.
+          </p>
+        </div>
+        <div class="col-md-7 col-sm-12 align-self-center">
+          <div class="sourceCode" id="cb1">
+            <pre
+              class="sourceCode r"
+            ><code class="sourceCode r"><a class="sourceLine" id="cb1-1" data-line-number="1"><span class="co"># Libraries</span></a>
+<a class="sourceLine" id="cb1-2" data-line-number="2"><span class="kw">library</span>(ggplot2)</a>
+<a class="sourceLine" id="cb1-3" data-line-number="3"><span class="kw">library</span>(hrbrthemes)</a>
+<a class="sourceLine" id="cb1-4" data-line-number="4"><span class="kw">library</span>(dplyr)</a>
+<a class="sourceLine" id="cb1-5" data-line-number="5"><span class="kw">library</span>(tidyr)</a>
+<a class="sourceLine" id="cb1-6" data-line-number="6"><span class="kw">library</span>(viridis)</a>
+<a class="sourceLine" id="cb1-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb1-8" data-line-number="8"><span class="co"># The diamonds dataset is natively available with R.</span></a>
+<a class="sourceLine" id="cb1-9" data-line-number="9"></a>
+<a class="sourceLine" id="cb1-10" data-line-number="10"><span class="co"># Without transparency (left)</span></a>
+<a class="sourceLine" id="cb1-11" data-line-number="11">p1 &lt;-<span class="st"> </span><span class="kw">ggplot</span>(<span class="dt">data=</span>diamonds, <span class="kw">aes</span>(<span class="dt">x=</span>price, <span class="dt">group=</span>cut, <span class="dt">fill=</span>cut)) <span class="op">+</span></a>
+<a class="sourceLine" id="cb1-12" data-line-number="12"><span class="st">    </span><span class="kw">geom_density</span>(<span class="dt">adjust=</span><span class="fl">1.5</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb1-13" data-line-number="13"><span class="st">    </span><span class="kw">theme_ipsum</span>()</a>
+<a class="sourceLine" id="cb1-14" data-line-number="14"><span class="co">#p1</span></a>
+<a class="sourceLine" id="cb1-15" data-line-number="15"></a>
+<a class="sourceLine" id="cb1-16" data-line-number="16"><span class="co"># With transparency (right)</span></a>
+<a class="sourceLine" id="cb1-17" data-line-number="17">p2 &lt;-<span class="st"> </span><span class="kw">ggplot</span>(<span class="dt">data=</span>diamonds, <span class="kw">aes</span>(<span class="dt">x=</span>price, <span class="dt">group=</span>cut, <span class="dt">fill=</span>cut)) <span class="op">+</span></a>
+<a class="sourceLine" id="cb1-18" data-line-number="18"><span class="st">    </span><span class="kw">geom_density</span>(<span class="dt">adjust=</span><span class="fl">1.5</span>, <span class="dt">alpha=</span>.<span class="dv">4</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb1-19" data-line-number="19"><span class="st">    </span><span class="kw">theme_ipsum</span>()</a>
+<a class="sourceLine" id="cb1-20" data-line-number="20"><span class="co">#p2</span></a></code></pre>
+          </div>
+        </div>
+      </div>
+      <p>
+        <img
+          src="135-stacked-density-graph_files/figure-html/unnamed-chunk-2-1.png"
+          width="50%"
+        /><img
+          src="135-stacked-density-graph_files/figure-html/unnamed-chunk-2-2.png"
+          width="50%"
+        />
+      </p>
+      <p>
+        <br /><br />
+        Here is an example with
+        <a href="https://www.data-to-viz.com/story/OneNumOneCatSeveralObs.html"
+          >another dataset</a
+        >
+        where it works much better. Groups have very distinct distribution, it
+        is easy to spot them even if on the same chart. Note that it is much
+        better to add group name next to their distribution instead of having a
+        legend beside the chart.
+      </p>
+      <div class="sourceCode" id="cb2">
+        <pre
+          class="sourceCode r"
+        ><code class="sourceCode r"><a class="sourceLine" id="cb2-1" data-line-number="1"><span class="co"># Load dataset from github</span></a>
+<a class="sourceLine" id="cb2-2" data-line-number="2">data &lt;-<span class="st"> </span><span class="kw">read.table</span>(<span class="st">&quot;https://raw.githubusercontent.com/zonination/perceptions/master/probly.csv&quot;</span>, <span class="dt">header=</span><span class="ot">TRUE</span>, <span class="dt">sep=</span><span class="st">&quot;,&quot;</span>)</a>
+<a class="sourceLine" id="cb2-3" data-line-number="3">data &lt;-<span class="st"> </span>data <span class="op">%&gt;%</span></a>
+<a class="sourceLine" id="cb2-4" data-line-number="4"><span class="st">  </span><span class="kw">gather</span>(<span class="dt">key=</span><span class="st">&quot;text&quot;</span>, <span class="dt">value=</span><span class="st">&quot;value&quot;</span>) <span class="op">%&gt;%</span></a>
+<a class="sourceLine" id="cb2-5" data-line-number="5"><span class="st">  </span><span class="kw">mutate</span>(<span class="dt">text =</span> <span class="kw">gsub</span>(<span class="st">&quot;</span><span class="ch">\\</span><span class="st">.&quot;</span>, <span class="st">&quot; &quot;</span>,text)) <span class="op">%&gt;%</span></a>
+<a class="sourceLine" id="cb2-6" data-line-number="6"><span class="st">  </span><span class="kw">mutate</span>(<span class="dt">value =</span> <span class="kw">round</span>(<span class="kw">as.numeric</span>(value),<span class="dv">0</span>))</a>
+<a class="sourceLine" id="cb2-7" data-line-number="7"></a>
+<a class="sourceLine" id="cb2-8" data-line-number="8"><span class="co"># A dataframe for annotations</span></a>
+<a class="sourceLine" id="cb2-9" data-line-number="9">annot &lt;-<span class="st"> </span><span class="kw">data.frame</span>(</a>
+<a class="sourceLine" id="cb2-10" data-line-number="10">  <span class="dt">text =</span> <span class="kw">c</span>(<span class="st">&quot;Almost No Chance&quot;</span>, <span class="st">&quot;About Even&quot;</span>, <span class="st">&quot;Probable&quot;</span>, <span class="st">&quot;Almost Certainly&quot;</span>),</a>
+<a class="sourceLine" id="cb2-11" data-line-number="11">  <span class="dt">x =</span> <span class="kw">c</span>(<span class="dv">5</span>, <span class="dv">53</span>, <span class="dv">65</span>, <span class="dv">79</span>),</a>
+<a class="sourceLine" id="cb2-12" data-line-number="12">  <span class="dt">y =</span> <span class="kw">c</span>(<span class="fl">0.15</span>, <span class="fl">0.4</span>, <span class="fl">0.06</span>, <span class="fl">0.1</span>)</a>
+<a class="sourceLine" id="cb2-13" data-line-number="13">)</a>
+<a class="sourceLine" id="cb2-14" data-line-number="14"></a>
+<a class="sourceLine" id="cb2-15" data-line-number="15"><span class="co"># Plot</span></a>
+<a class="sourceLine" id="cb2-16" data-line-number="16">data <span class="op">%&gt;%</span></a>
+<a class="sourceLine" id="cb2-17" data-line-number="17"><span class="st">  </span><span class="kw">filter</span>(text <span class="op">%in%</span><span class="st"> </span><span class="kw">c</span>(<span class="st">&quot;Almost No Chance&quot;</span>, <span class="st">&quot;About Even&quot;</span>, <span class="st">&quot;Probable&quot;</span>, <span class="st">&quot;Almost Certainly&quot;</span>)) <span class="op">%&gt;%</span></a>
+<a class="sourceLine" id="cb2-18" data-line-number="18"><span class="st">  </span><span class="kw">ggplot</span>( <span class="kw">aes</span>(<span class="dt">x=</span>value, <span class="dt">color=</span>text, <span class="dt">fill=</span>text)) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-19" data-line-number="19"><span class="st">    </span><span class="kw">geom_density</span>(<span class="dt">alpha=</span><span class="fl">0.6</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-20" data-line-number="20"><span class="st">    </span><span class="kw">scale_fill_viridis</span>(<span class="dt">discrete=</span><span class="ot">TRUE</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-21" data-line-number="21"><span class="st">    </span><span class="kw">scale_color_viridis</span>(<span class="dt">discrete=</span><span class="ot">TRUE</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-22" data-line-number="22"><span class="st">    </span><span class="kw">geom_text</span>( <span class="dt">data=</span>annot, <span class="kw">aes</span>(<span class="dt">x=</span>x, <span class="dt">y=</span>y, <span class="dt">label=</span>text, <span class="dt">color=</span>text), <span class="dt">hjust=</span><span class="dv">0</span>, <span class="dt">size=</span><span class="fl">4.5</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-23" data-line-number="23"><span class="st">    </span><span class="kw">theme_ipsum</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-24" data-line-number="24"><span class="st">    </span><span class="kw">theme</span>(</a>
+<a class="sourceLine" id="cb2-25" data-line-number="25">      <span class="dt">legend.position=</span><span class="st">&quot;none&quot;</span></a>
+<a class="sourceLine" id="cb2-26" data-line-number="26">    ) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-27" data-line-number="27"><span class="st">    </span><span class="kw">ylab</span>(<span class="st">&quot;&quot;</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb2-28" data-line-number="28"><span class="st">    </span><span class="kw">xlab</span>(<span class="st">&quot;Assigned Probability (%)&quot;</span>)</a></code></pre>
+      </div>
+      <p>
+        <img
+          src="135-stacked-density-graph_files/figure-html/unnamed-chunk-3-1.png"
+          width="80%"
+          style="display: block; margin: auto"
+        />
+      </p>
+      <h1 id="smallMulti">Small Multiple with <code>facet_wrap()</code></h1>
+      <hr />
+      <p>
+        Using small multiple is often the best option in my opinion.
+        Distribution of each group gets easy to read, and comparing groups is
+        still possible if they share the same X axis boundaries.
+      </p>
+      <div class="sourceCode" id="cb3">
+        <pre
+          class="sourceCode r"
+        ><code class="sourceCode r"><a class="sourceLine" id="cb3-1" data-line-number="1"><span class="co"># Using Small multiple</span></a>
+<a class="sourceLine" id="cb3-2" data-line-number="2"><span class="kw">ggplot</span>(<span class="dt">data=</span>diamonds, <span class="kw">aes</span>(<span class="dt">x=</span>price, <span class="dt">group=</span>cut, <span class="dt">fill=</span>cut)) <span class="op">+</span></a>
+<a class="sourceLine" id="cb3-3" data-line-number="3"><span class="st">    </span><span class="kw">geom_density</span>(<span class="dt">adjust=</span><span class="fl">1.5</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb3-4" data-line-number="4"><span class="st">    </span><span class="kw">theme_ipsum</span>() <span class="op">+</span></a>
+<a class="sourceLine" id="cb3-5" data-line-number="5"><span class="st">    </span><span class="kw">facet_wrap</span>(<span class="op">~</span>cut) <span class="op">+</span></a>
+<a class="sourceLine" id="cb3-6" data-line-number="6"><span class="st">    </span><span class="kw">theme</span>(</a>
+<a class="sourceLine" id="cb3-7" data-line-number="7">      <span class="dt">legend.position=</span><span class="st">&quot;none&quot;</span>,</a>
+<a class="sourceLine" id="cb3-8" data-line-number="8">      <span class="dt">panel.spacing =</span> <span class="kw">unit</span>(<span class="fl">0.1</span>, <span class="st">&quot;lines&quot;</span>),</a>
+<a class="sourceLine" id="cb3-9" data-line-number="9">      <span class="dt">axis.ticks.x=</span><span class="kw">element_blank</span>()</a>
+<a class="sourceLine" id="cb3-10" data-line-number="10">    )</a></code></pre>
+      </div>
+      <p>
+        <img
+          src="135-stacked-density-graph_files/figure-html/unnamed-chunk-4-1.png"
+          width="80%"
+          style="display: block; margin: auto"
+        />
+      </p>
+      <h1 id="stacked">Stacked density chart</h1>
+      <hr />
+      <div class="row">
+        <div class="col-md-5 col-sm-12 align-self-center">
+          <p>
+            Another solution is to <u>stack</u> the groups. This allows to see
+            what group is the most frequent for a given value, but it makes it
+            hard to understand the distribution of a group that is not on the
+            bottom of the chart.
+          </p>
+          <p>
+            Visit
+            <a href="https://www.data-to-viz.com/caveat/stacking.html"
+              >data to viz</a
+            >
+            for a complete explanation on this matter.
+          </p>
+          <div class="sourceCode" id="cb4">
+            <pre
+              class="sourceCode r"
+            ><code class="sourceCode r"><a class="sourceLine" id="cb4-1" data-line-number="1"><span class="co"># Stacked density plot:</span></a>
+<a class="sourceLine" id="cb4-2" data-line-number="2">p &lt;-<span class="st"> </span><span class="kw">ggplot</span>(<span class="dt">data=</span>diamonds, <span class="kw">aes</span>(<span class="dt">x=</span>price, <span class="dt">group=</span>cut, <span class="dt">fill=</span>cut)) <span class="op">+</span></a>
+<a class="sourceLine" id="cb4-3" data-line-number="3"><span class="st">    </span><span class="kw">geom_density</span>(<span class="dt">adjust=</span><span class="fl">1.5</span>, <span class="dt">position=</span><span class="st">&quot;fill&quot;</span>) <span class="op">+</span></a>
+<a class="sourceLine" id="cb4-4" data-line-number="4"><span class="st">    </span><span class="kw">theme_ipsum</span>()</a>
+<a class="sourceLine" id="cb4-5" data-line-number="5"><span class="co">#p</span></a></code></pre>
+          </div>
+        </div>
+        <div class="col-md-7 col-sm-12 align-self-center">
+          <p>
+            <img
+              src="135-stacked-density-graph_files/figure-html/unnamed-chunk-6-1.png"
+              width="100%"
+              style="display: block; margin: auto"
+            />
+          </p>
+        </div>
+      </div>
+      <!-- Close container -->
+    </div>
+    <!-- ============================ RELATED SECTION ============================ -->
+    <section
+      class="bg-light"
+      id="portfolio_landing"
+      style="padding-top: 30px; padding-bottom: 30px; margin-top: 100px"
+    >
+      <div class="container">
+        <p class="mySeryTitle">Related chart types</p>
+        <hr />
+        <div class="row">
+          <div class="col-md-2 col-sm-4 portfolio-item">
+            <a class="portfolio-link" href="violin.html">
+              <div class="portfolio-hover">
+                <div class="portfolio-hover-content">
+                  <i class="fa fa-plus fa-3x"></i>
+                </div>
+              </div>
+              <img class="img-fluid" src="img/section/Violin150.png" alt="" />
+            </a>
+            <div class="captionPortfolio">Violin</div>
+          </div>
+          <div class="col-md-2 col-sm-4 portfolio-item">
+            <a class="portfolio-link" href="density-plot.html">
+              <div class="portfolio-hover">
+                <div class="portfolio-hover-content">
+                  <i class="fa fa-plus fa-3x"></i>
+                </div>
+              </div>
+              <img class="img-fluid" src="img/section/Density150.png" alt="" />
+            </a>
+            <div class="captionPortfolio">Density</div>
+          </div>
+          <div class="col-md-2 col-sm-4 portfolio-item">
+            <a class="portfolio-link" href="histogram.html">
+              <div class="portfolio-hover">
+                <div class="portfolio-hover-content">
+                  <i class="fa fa-plus fa-3x"></i>
+                </div>
+              </div>
+              <img
+                class="img-fluid"
+                src="img/section/Histogram150.png"
+                alt=""
+              />
+            </a>
+            <div class="captionPortfolio">Histogram</div>
+          </div>
+          <div class="col-md-2 col-sm-4 portfolio-item">
+            <a class="portfolio-link" href="boxplot.html">
+              <div class="portfolio-hover">
+                <div class="portfolio-hover-content">
+                  <i class="fa fa-plus fa-3x"></i>
+                </div>
+              </div>
+              <img class="img-fluid" src="img/section/Box1150.png" alt="" />
+            </a>
+            <div class="captionPortfolio">Boxplot</div>
+          </div>
+          <div class="col-md-2 col-sm-4 portfolio-item">
+            <a class="portfolio-link" href="ridgeline-plot.html">
+              <div class="portfolio-hover">
+                <div class="portfolio-hover-content">
+                  <i class="fa fa-plus fa-3x"></i>
+                </div>
+              </div>
+              <img class="img-fluid" src="img/section/Joyplot150.png" alt="" />
+            </a>
+            <div class="captionPortfolio">Ridgeline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT SECTION ============================ -->
+    <section
+      id="contact"
+      class="bg"
+      style="background-color: white; padding-top: 60px"
+    >
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-2 text-center"></div>
+          <div class="col-lg-8 text-center">
+            <br /><br /><br />
+            <h2>❤️ 10 best R tricks ❤️</h2>
+            <p style="max-width: 620px; text-align: center">
+              👋 After crafting hundreds of R charts over 12 years, I've
+              distilled my top 10 tips and tricks. Receive them via email!
+              <b>One insight per day for the next 10 days</b>! 🔥
+            </p>
+            <div style="display: flex; justify-content: center">
+              <script
+                async
+                data-uid="329fda5a7e"
+                src="https://prodigious-trailblazer-3628.ck.page/329fda5a7e/index.js"
+              ></script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FOOTER SECTION ============================ -->
+
+    <!-- AdThrive Footer Code Start-->
+    <script
+      type="text/javascript"
+      async
+      src="https://btloader.com/tag?o=5698917485248512&upapi=true&domain=r-graph-gallery.com"
+    ></script>
+    <script>
+      !(function () {
+        "use strict";
+        var e;
+        (e = document),
+          (function () {
+            var t, n;
+            function r() {
+              var t = e.createElement("script");
+              (t.src =
+                "https://cafemedia-com.videoplayerhub.com/galleryplayer.js"),
+                e.head.appendChild(t);
+            }
+            function a() {
+              var t = e.cookie.match("(^|[^;]+)\s*__adblocker\s*=\s*([^;]+)");
+              return t && t.pop();
+            }
+            function c() {
+              clearInterval(n);
+            }
+            return {
+              init: function () {
+                var e;
+                "true" === (t = a())
+                  ? r()
+                  : ((e = 0),
+                    (n = setInterval(function () {
+                      (100 !== e && "false" !== t) || c(),
+                        "true" === t && (r(), c()),
+                        (t = a()),
+                        e++;
+                    }, 50)));
+              },
+            };
+          })().init();
+      })();
+    </script>
+    <!-- AdThrive Footer Code End -->
+
+    <footer class="bg-light" id="myFooter">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <span class="copyright"
+              >Copyright &copy; the R graph gallery 2025</span
+            >
+          </div>
+          <div class="col-md-4">
+            <ul class="list-inline social-buttons">
+              <li class="list-inline-item">
+                <a href="https://twitter.com/R_Graph_Gallery">
+                  <i class="fa fa-twitter"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://github.com/holtzy">
+                  <i class="fa fa-github"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+                  <i class="fa fa-linkedin"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <ul class="list-inline quicklinks">
+              <li class="list-inline-item">
+                <a href="#">Privacy Policy</a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#">Terms of Use</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // add bootstrap table styles to pandoc tables
+      function bootstrapStylePandocTables() {
+        $("tr.header")
+          .parent("thead")
+          .parent("table")
+          .addClass("table table-condensed");
+      }
+      $(document).ready(function () {
+        bootstrapStylePandocTables();
+      });
+    </script>
+
+    <!-- ============================ JAVASCRIPT SECTION ============================ -->
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom scripts for this template -->
+    <script src="js/agency.min.js"></script>
+  </body>
+</html>

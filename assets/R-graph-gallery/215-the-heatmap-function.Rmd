@@ -1,0 +1,263 @@
+---
+title: "Building heatmap with R"
+descriptionMeta: "A complete explanation on how to build heatmaps with R: how to use the heatmap() function, how to custom appearance, how to normalize data and more."
+descriptionTop: "A complete explanation on how to build [heatmaps](heatmap.html) with base R: how to use the `heatmap()` function, how to custom appearance, how to normalize data and more."
+sectionText: "Heatmap section"
+sectionLink: "heatmap.html"
+DataToVizText: "Heatmap best practice"
+DataToVizLink: "data-to-viz.com/graph/heatmap.html"
+url: "215-the-heatmap-function"
+output:
+  html_document:
+      self_contained: false    
+      mathjax: default
+      lib_dir: libs
+      template: template_rgg.html
+      css: style.css
+      toc: TRUE
+      toc_float: TRUE
+      toc_depth: 2
+      df_print: "paged"
+---
+
+
+```{r global options, include = FALSE}
+knitr::opts_chunk$set( warning=FALSE, message=FALSE)
+```
+
+<div class="container">
+
+
+
+
+# Most basic Heatmap
+***
+
+<div class = "row">
+
+<div class = "col-md-6  col-sm-12 align-self-center">
+
+<u>How to do it</u>: below is the most basic [heatmap](heatmap.html) you can build in base R, using the `heatmap()` function with no parameters. Note that it takes as input a matrix. If you have a data frame, you can convert it to a matrix with `as.matrix()`, but you need numeric variables only.
+
+<u>How to read it</u>: each column is a variable. Each observation is a row. Each square is a value, the closer to yellow the higher. You can transpose the matrix with `t(data)` to swap X and Y axis.
+
+<u>Note</u>: as you can see this heatmap is not very insightful: all the variation is absorbed by the `hp` and `disp` variables that have very high values compared to the others. We need to normalize the data, as explained in the next section.
+
+</div>
+
+
+<div class = "col-md-6  col-sm-12">
+
+```{r thecode, echo=FALSE, out.width = "100%", fig.height=7}
+# The mtcars dataset:
+data <- as.matrix(mtcars)
+
+# Default Heatmap
+heatmap(data)
+```
+</div>
+</div>
+
+
+
+```{r thecode, eval=FALSE}
+```
+
+
+
+
+# Normalization
+***
+
+<div class = "row">
+
+<div class = "col-md-6  col-sm-12 align-self-center">
+
+Normalizing the matrix is done using the `scale` argument of the `heatmap()` function. It can be applied to `row` or to `column`. Here the `column` option is chosen, since we need to absorb the variation between column.
+
+
+</div>
+
+
+<div class = "col-md-6  col-sm-12">
+
+```{r thecode2, echo=FALSE, out.width = "100%", fig.height=7}
+# Use 'scale' to normalize
+heatmap(data, scale="column")
+```
+</div>
+</div>
+
+
+
+```{r thecode2, eval=FALSE}
+```
+
+
+
+
+
+
+
+
+
+
+
+# Dendrogram and Reordering
+***
+
+<div class = "row">
+
+<div class = "col-md-6  col-sm-12 align-self-center">
+
+You may have noticed that order of both rows and columns is different compare to the native `mtcar` matrix. This is because `heatmap()` reorders both variables and observations using a clustering algorithm: it computes the distance between each pair of rows and columns and try to order them by similarity. 
+
+Moreover, the corresponding `dendrograms` are provided beside the heatmap. We can avoid it and just visualize the raw matrix: use the `Rowv` and `Colv` arguments as follow.
+
+</div>
+
+
+<div class = "col-md-6  col-sm-12">
+
+```{r thecode3, echo=FALSE, out.width = "100%", fig.height=7}
+# No dendrogram nor reordering for neither column or row
+heatmap(data, Colv = NA, Rowv = NA, scale="column")
+```
+</div>
+</div>
+
+
+
+```{r thecode3, eval=FALSE}
+```
+
+
+
+
+
+
+
+
+
+
+# Color palette
+***
+
+
+```{r thecode4, echo=FALSE, out.width = c("30%","30%","30%"), fig.height=7, fig.show="hold"}
+# 1: native palette from R
+heatmap(data, scale="column", col = cm.colors(256))
+heatmap(data, scale="column", col = terrain.colors(256))
+ 
+# 2: Rcolorbrewer palette
+library(RColorBrewer)
+coul <- colorRampPalette(brewer.pal(8, "PiYG"))(25)
+heatmap(data, scale="column", col = coul)
+```
+
+
+
+<div class = "row">
+
+<div class = "col-md-6  col-sm-12 align-self-center">
+
+There are several ways to custom the color palette:  
+
+- use the native palettes of R: `terrain.color()`, `rainbow()`, `heat.colors()`, `topo.colors()` or `cm.colors()`
+- use the palettes proposed by `RColorBrewer`. See list of available palettes [here](38-rcolorbrewers-palettes.html).
+
+</div>
+
+
+<div class = "col-md-6  col-sm-12">
+
+
+```{r thecode4, eval=FALSE}
+```
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+# Custom Layout
+***
+
+
+```{r thecode5, echo=FALSE, out.width = c("50%","50%"), fig.height=7, fig.show="hold"}
+# Add classic arguments like main title and axis title
+heatmap(data, Colv = NA, Rowv = NA, scale="column", col = coul, xlab="variable", ylab="car", main="heatmap")
+ 
+# Custom x and y labels with cexRow and labRow (col respectively)
+heatmap(data, scale="column", cexRow=1.5, labRow=paste("new_", rownames(data),sep=""), col= colorRampPalette(brewer.pal(8, "Blues"))(25))
+```
+
+
+
+
+You can custom title & axis titles with the usual `main` and `xlab`/`ylab` arguments (left). 
+
+You can also change labels with `labRow`/`colRow` and their size with `cexRow`/`cexCol`.
+
+
+```{r thecode5, eval=FALSE}
+```
+
+
+
+
+
+
+
+# Add color beside heatmap
+***
+
+<div class = "row">
+
+<div class = "col-md-6  col-sm-12 align-self-center">
+
+Often, heatmap intends to compare the observed structure with an expected one. 
+
+You can add a vector of color beside the heatmap to represents the expected structure using the `RowSideColors` argument.
+
+</div>
+
+
+<div class = "col-md-6  col-sm-12">
+
+```{r thecode6, echo=FALSE, out.width = "100%", fig.height=7}
+# Example: grouping from the first letter:
+my_group <- as.numeric(as.factor(substr(rownames(data), 1 , 1)))
+colSide <- brewer.pal(9, "Set1")[my_group]
+colMain <- colorRampPalette(brewer.pal(8, "Blues"))(25)
+heatmap(data, Colv = NA, Rowv = NA, scale="column" , RowSideColors=colSide, col=colMain   )
+```
+</div>
+</div>
+
+
+
+```{r thecode6, eval=FALSE}
+```
+
+
+
+
+
+
+<!-- Close container -->
+</div>
+
+
+
+
+```{r, echo=FALSE}
+htmltools::includeHTML("htmlChunkRelatedCorrelation.html")
+```

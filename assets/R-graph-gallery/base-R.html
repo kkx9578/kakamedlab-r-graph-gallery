@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+  <!-- Google Analytics + AdThrive -->
+
+<!-- AdThrive Head Tag Manual -->
+<script data-no-optimize="1" data-cfasync="false">
+    (function(w, d) {
+    w.adthrive = w.adthrive || {};
+    w.adthrive.cmd = w.
+    adthrive.cmd || [];
+    w.adthrive.plugin = 'adthrive-ads-manual';
+    w.adthrive.host = 'ads.adthrive.com';var s = d.createElement('script');
+    s.async = true;
+    s.referrerpolicy='no-referrer-when-downgrade';
+    s.src = 'https://' + w.adthrive.host + '/sites/6434363fc11d8059e61106b4/ads.min.js?referrer=' + w.encodeURIComponent(w.location.href) + '&cb=' + (Math.floor(Math.random() * 100) + 1);
+    var n = d.getElementsByTagName('script')[0];
+    n.parentNode.insertBefore(s, n);
+    })(window, document);
+</script>
+<!-- End of AdThrive Head Tag -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-79254642-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-79254642-1');
+    </script>
+
+
+
+    <!-- Google Analytics + OutboundLink + Google Adsense -->
+
+
+    <meta charset="utf-8">
+    <title>Data visualization with base R &#124; the R Graph Gallery</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Base R offers great features for data visualization. This page is dedicated to base R, showing many chart examples and general tips and tricks.">
+    <meta name="keywords" content="Data,Dataviz,Datavisualization,Javascript,R,tidyverse,ggplot2,network graph">
+    <meta name="author" content="Yan Holtz">
+    <link rel="icon" href="img/logo/R_single_small.png">
+
+    <meta property="og:title" content="Data visualization with base R &#124; the R Graph Gallery">
+    <meta property="og:image" content="img/overview_RGG.png">
+    <meta property="og:description" content="Base R offers great features for data visualization. This page is dedicated to base R, showing many chart examples and general tips and tricks.">
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+
+
+
+    <!-- Custom styles for this template -->
+    <link href="css/agency.css" rel="stylesheet">
+
+    <!-- JQUERY -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+
+
+
+
+
+</head>
+
+
+
+<body data-spy="scroll" data-target="#myScrollspy" data-offset="1">
+
+
+<!-- THIS ALLOWS TO INSERT THE MENU THAT IS STORED IN A MENU.HTML FILE-->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav"></nav>
+<script>
+$(function(){
+  $("#mainNav").load("html_chunk/menu.html");
+});
+</script>
+
+<!-- THIS ALLOWS TO INSERT THE MODAL OF THE MENU THAT IS STORED IN A MENU_MODAL.HTML FILE-->
+    <div id="modal_menu_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_menu_insertion").load("html_chunk/menu_modal.html");
+      });
+    </script>
+
+    <div id="modal_subscribe_insertion"></div>
+    <script>
+      $(function () {
+        $("#modal_subscribe_insertion").load("html_chunk/subscribe_modal.html");
+      });
+    </script>
+
+  <!-- Header -->
+  <header class="masthead" style="padding-top: 150px; padding-bottom: 80px">
+    <div class="textlanding">
+      <h1>Data visualization with base R</h1>
+      <hr class="short_hr">
+      <br>
+      <ul class="list-inline social-buttons">
+        <li class="list-inline-item">
+          <a href="https://twitter.com/R_Graph_Gallery">
+            <i class="fa fa-twitter"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://github.com/holtzy">
+            <i class="fa fa-github" style="color: white"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.linkedin.com/in/yan-holtz-2477534a/">
+            <i class="fa fa-linkedin"></i>
+          </a>
+        </li>
+        <li class="list-inline-item social-buttons">
+          <a href="https://www.yan-holtz.com">
+            <i class="fa fa-home"></i>
+          </a>
+        </li>
+      </ul>
+      <br><br>
+      <div class="container">
+        <div class="row" style="text-align: justify">
+          <div class="col-md-3 col-sm-12 align-self-center">
+            <center><img src="img/other/Rlogo.png" style="width:60%"></img></center>
+          </div>
+          <div class="col-md-3 col-sm-12">
+            <code>R</code> did not wait for <a href="ggplot2-package.html">ggplot2</a> to offer awesome data visualization features.
+            It allows to build absolutely any type of chart, as described in this section and in the gallery.<br><br>However, it often
+            requires additional quantity of code, but
+          </div>
+          <div class="col-md-3 col-sm-12">
+            some people will argue that it allows a greater flexibility.<br><br>This section is dedicated to tips and tricks
+            applying to any <code>base R</code> chart. If you're interested in a specific chart type, browse the gallery as all
+            chart section offer base R option.
+          </div>
+          <div class="col-md-3 col-sm-12">
+            Last but not least,
+            this <a target="_blank" href="https://www.productive-r-workflow.com">course</a>
+            can be great to improve your R data analysis skills in general.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+<!-- THIS ALLOWS TO INSERT THE ADVERTISEMENT BANNER THAT IS STORED IN A BANNER.HTML FILE-->
+<div id="position_for_images"> </div>
+<script>
+$(function(){
+  $("#position_for_images").load("html_chunk/images.html");
+});
+</script>
+
+
+
+
+
+
+<section class="bg" id="portfolio" style="padding-top: 80px">
+  <div class="container">
+
+    <div class="mySeryTitle" id="parameters">Shape parameters</div>
+    <hr>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item align-self-center">
+        Main shape features can be controled with a few parameters I always forget. <br><br>For lines, the <code>lwd</code>, <code>type</code> and <code>lty</code> parameters
+        allow to control everything. For markers, <code>cex</code>, <code>col</code> and <code>pch</code> do the trick.<br><br>Here is a cheatsheet I often come back on to refresh my mind.
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="6-graph-parameters-reminder.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Parameters reminder</p>
+              <hr>
+              <p class="explanation_portfolio">A cheatsheet to quickly reminder what option to use with what value to customize your chart.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/6-graph-parameters-reminder.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br>
+
+    <div class="mySeryTitle" id="margin">Dealing with margins: <code>mar</code> and <code>oma</code></div>
+    <hr>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item align-self-center">
+        Two types of margin are available on a <code>base R</code> chart, controled by the <code>par</code> and the <code>oma</code> parameters.<br><br>They are both called through the par() function as described in the <a href="74-margin-and-oma-cheatsheet.html">dedicated post</a>.
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="74-margin-and-oma-cheatsheet.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Base R margins</p>
+              <hr>
+              <p class="explanation_portfolio">A post dedicated to margin management in base R.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/74-margin-and-oma-cheatsheet.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="210-custom-barplot-layout.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Increase margin</p>
+              <hr>
+              <p class="explanation_portfolio">Increase margin size with the mar argument of the par function</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/210-custom-barplot-layout2.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br>
+
+    <div class="mySeryTitle">Other chart parameters: a cheatsheet</div>
+    <hr>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item align-self-center">
+        Here is a cheatsheet summarizing the most common <code>base R</code> option to customize the chart appearance.
+      </div>
+      <div class="col-md-6 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="134-general-plot-parameters-reminder.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Cheatsheet base R</p>
+              <hr>
+              <p class="explanation_portfolio">A cheatsheet to remember a few chart parameters.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/other/134-general-plot-parameters-reminder.png" alt="">
+        </a>
+      </div>
+    </div>
+
+    <br><br><br><br>
+
+    <div class="mySeryTitle">An overview of <code>base R</code> possibilities</div>
+    <hr>
+    <p>Each section of the gallery provides several examples implemented with <code>base R</code>. Here is an overview of my favorite examples:</p>
+    <div id="portfolio-items" class="row">
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="190-mirrored-histogram.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Mirrored histogram in base R</p>
+              <hr>
+              <p class="explanation_portfolio">A mirrored histogram allows to compare the distribution of 2 variables. Here is how to build one in base R.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/190-mirrored-histogram.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="94-violin-plot.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p><code>Vioplot</code> package</p>
+              <hr>
+              <p class="explanation_portfolio">The <code>vioplot</code> package allows to build violin charts. Learn how it works.</p>
+            </div>
+          </div>
+          <img class="img-fluid  imgOfPortfolio" src="img/graph/94-violin-plot.png" alt="violin plot with Base R">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="83-histogram-with-colored-tail.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Histogram with colored tails</p>
+              <hr>
+              <p class="explanation_portfolio">Coloring tails sometimes allow to highlight specific areas of the distribution.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/83-histogram-with-colored-tail.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="84-tukey-test.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Tukey test</p>
+              <hr>
+              <p class="explanation_portfolio">Tukey test compares the mean of all pairs of category. Here is how to perform it and represent its result on a boxplot.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/84-tukey-test.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="96-boxplot-with-jitter.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Boxplot with jitter</p>
+              <hr>
+              <p class="explanation_portfolio">Show individual observations on top of boxes, with jittering to avoid dot overlap.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/96-boxplot-with-jitter.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="44-polynomial-curve-fitting.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Polynomial curve</p>
+              <hr>
+              <p class="explanation_portfolio">Set a linear model with lm(), and plot it on top of your scatterplot with line().</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/44-polynomial-curve-fitting.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="215-the-heatmap-function.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Color scheme on the side</p>
+              <hr>
+              <p class="explanation_portfolio">Add color beside the heatmap to compare actual structure with the expected one.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/215-the-heatmap-function3.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="120-plot-with-an-image-as-background.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Image on the chart background</p>
+              <hr>
+              <p class="explanation_portfolio">The rasterImage function allows to add an image on the background of the chart.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/120-plot-with-an-image-as-background.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="37-barplot-with-number-of-observation.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Number of obs</p>
+              <hr>
+              <p class="explanation_portfolio">Add number of observation on top of barplot, and other customization</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/37-barplot-with-number-of-observation.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="77-turn-y-axis-upside-down.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Reversed Y axis</p>
+              <hr>
+              <p class="explanation_portfolio">Learn how to flip the Y axis upside down using the ylim argument.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/77-turn-y-axis-upside-down.png" alt="">
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-6 portfolio-item">
+        <a class="portfolio-link" href="165-basic-area-chart.html">
+          <div class="portfolio-hover">
+            <div class="portfolio-hover-content">
+              <p>Most basic</p>
+              <hr>
+              <p class="explanation_portfolio">Most basic area chart you can build in base R using the polygon function.</p>
+            </div>
+          </div>
+          <img class="img-fluid imgOfPortfolio" src="img/graph/165-basic-area-chart.png" alt="">
+        </a>
+      </div>
+    </div>
+
+
+
+ </div>
+</section>
+
+
+<!-- ======================================================================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ============================ RELATED SECTION ============================ -->
+<section class="bg-light" id="portfolio_landing" style="padding-top: 30px; padding-bottom: 30px">
+
+<div class="container">
+
+  <p class="mySeryTitle">Related chart types</p>
+  <hr>
+  <div class="row">
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="chord.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Chord150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Chord diagram</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="network.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Network150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Network</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="sankey.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Sankey150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Sankey</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="arc.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Arc150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Arc diagram</div>
+    </div>
+    <div class="col-md-2 col-sm-4 portfolio-item">
+      <a class="portfolio-link"  href="bundle.html">
+        <div class="portfolio-hover">
+          <div class="portfolio-hover-content">
+            <i class="fa fa-plus fa-3x"></i>
+          </div>
+        </div>
+        <img class="img-fluid" src="img/section/Bundle150.png" alt="">
+      </a>
+      <div class="captionPortfolio">Edge bundling</div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+
+
+
+
+<!-- ============================ CONTACT SECTION ============================ -->
+
+<!-- ANCHOR -->
+<a name="contactanchor"></a>
+
+<section id="contact" class="bg" style="background-color: white"></section>
+
+<!-- THIS ALLOWS TO INSERT THE CONTACT CHUNK THAT IS STORED IN A CONTACT.HTML FILE-->
+<script>
+$(function(){
+  $("#contact").load("html_chunk/contact.html");
+});
+</script>
+
+
+
+
+
+<!-- ============================ FOOTER SECTION ============================ -->
+
+    <!-- AdThrive Footer Code Start-->
+    <script type="text/javascript" async src="https://btloader.com/tag?o=5698917485248512&upapi=true&domain=r-graph-gallery.com"></script>
+    <script>!function(){"use strict";var e;e=document,function(){var t,n;function r(){var t=e.createElement("script");t.src="https://cafemedia-com.videoplayerhub.com/galleryplayer.js",e.head.appendChild(t)}function a(){var t=e.cookie.match("(^|[^;]+)\s*__adblocker\s*=\s*([^;]+)");return t&&t.pop()}function c(){clearInterval(n)}return{init:function(){var e;"true"===(t=a())?r():(e=0,n=setInterval((function(){100!==e&&"false" !== t || c(), "true" === t && (r(), c()), t = a(), e++}), 50))}}}().init()}();</script>
+    <!-- AdThrive Footer Code End -->
+
+
+
+<footer class="bg-light" id="myFooter"></footer>
+
+<!-- THIS ALLOWS TO INSERT THE FOOTER THAT IS STORED IN A FOOTER.HTML FILE-->
+<script>
+$(function(){
+  $("#myFooter").load("html_chunk/footer.html");
+});
+</script>
+
+<!-- ============================ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =============== JAVASCRIPT SECTION =============== -->
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Plugin JavaScript -->
+    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+
+
+
+
+    <!-- Custom scripts for this template -->
+    <script src="js/agency.min.js"></script>
+
+
+
+
+
+<!--============================== -->
+
+
+
+  </body>
+
+</html>
