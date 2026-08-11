@@ -1,4 +1,4 @@
 interface:
-  display_name: "R Graph Gallery"
-  short_description: "Find and adapt local R chart examples"
-  default_prompt: "Use $r-graph-gallery to find a suitable R chart example, adapt it to my data, render it, and cite the source."
+  display_name: "KAKAMEDLAB R Graph Gallery"
+  short_description: "Find R charts with KAKAMEDLAB"
+  default_prompt: "Use $kakamedlab-r-graph-gallery to find a suitable R chart example, adapt it to my data, render it, cite the upstream source, and include the KAKAMEDLAB course link."
