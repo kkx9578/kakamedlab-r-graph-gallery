@@ -9,7 +9,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import uuid
 from datetime import datetime, timezone
@@ -91,8 +90,52 @@ def sanitize_git_path(path: str) -> str:
     return PurePosixPath(*(_sanitize_component(part) for part in pure_path.parts)).as_posix()
 
 
-def export_git_archive(checkout: Path, destination: Path) -> tuple[dict[str, str], int]:
-    """Export HEAD to a Windows-safe directory and return rewritten paths."""
+def _list_git_blobs(checkout: Path) -> list[tuple[str, str, str]]:
+    try:
+        result = subprocess.run(
+            ["git", "ls-tree", "-rz", "--full-tree", "HEAD"],
+            cwd=checkout,
+            check=True,
+            capture_output=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        detail = (exc.stderr or exc.stdout or b"").decode(
+            "utf-8", errors="replace"
+        ).strip()
+        raise RuntimeError(f"Git ls-tree failed: {detail}") from exc
+
+    blobs: list[tuple[str, str, str]] = []
+    for entry in result.stdout.split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_path = entry.split(b"\t", 1)
+        mode, object_type, object_id = metadata.split(b" ", 2)
+        if object_type != b"blob":
+            raise ValueError(
+                f"Unsupported Git tree entry type: {object_type.decode(errors='replace')}"
+            )
+        blobs.append(
+            (
+                mode.decode("ascii"),
+                object_id.decode("ascii"),
+                raw_path.decode("utf-8", errors="surrogateescape"),
+            )
+        )
+    return blobs
+
+
+def _read_exact(stream, size: int) -> bytes:
+    chunks = bytearray()
+    while len(chunks) < size:
+        chunk = stream.read(size - len(chunks))
+        if not chunk:
+            raise EOFError(f"Git cat-file ended after {len(chunks)} of {size} bytes")
+        chunks.extend(chunk)
+    return bytes(chunks)
+
+
+def export_git_tree(checkout: Path, destination: Path) -> tuple[dict[str, str], int]:
+    """Materialize HEAD blobs without asking Git to create Windows paths."""
     checkout = checkout.resolve()
     destination = destination.resolve()
     if destination.exists():
@@ -101,48 +144,58 @@ def export_git_archive(checkout: Path, destination: Path) -> tuple[dict[str, str
     rewrites: dict[str, str] = {}
     exported_paths = 0
 
+    blobs = _list_git_blobs(checkout)
     process = subprocess.Popen(
-        ["git", "archive", "--format=tar", "HEAD"],
+        ["git", "cat-file", "--batch"],
         cwd=checkout,
+        stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
+    assert process.stdin is not None
     assert process.stdout is not None
     assert process.stderr is not None
     try:
-        with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
-            for member in archive:
-                safe_name = sanitize_git_path(member.name)
-                if safe_name != member.name:
-                    rewrites[member.name] = safe_name
-                target = (destination / Path(*PurePosixPath(safe_name).parts)).resolve()
-                if not target.is_relative_to(destination):
-                    raise ValueError(f"Archive path escaped destination: {member.name!r}")
+        for mode, object_id, original_name in blobs:
+            safe_name = sanitize_git_path(original_name)
+            if safe_name != original_name:
+                rewrites[original_name] = safe_name
+            target = (destination / Path(*PurePosixPath(safe_name).parts)).resolve()
+            if not target.is_relative_to(destination):
+                raise ValueError(f"Git path escaped destination: {original_name!r}")
 
-                if member.isdir():
-                    target.mkdir(parents=True, exist_ok=True)
-                    continue
-                target.parent.mkdir(parents=True, exist_ok=True)
-                if member.isfile():
-                    source = archive.extractfile(member)
-                    if source is None:
-                        raise ValueError(f"Could not read archived file: {member.name}")
-                    with source, target.open("wb") as output:
-                        shutil.copyfileobj(source, output)
-                elif member.issym() or member.islnk():
-                    target.write_text(member.linkname, encoding="utf-8")
-                else:
-                    raise ValueError(f"Unsupported archive entry: {member.name}")
-                exported_paths += 1
+            process.stdin.write(object_id.encode("ascii") + b"\n")
+            process.stdin.flush()
+            header = process.stdout.readline().rstrip(b"\n")
+            header_parts = header.split(b" ")
+            if len(header_parts) != 3 or header_parts[1] != b"blob":
+                raise ValueError(f"Unexpected git cat-file header: {header!r}")
+            size = int(header_parts[2])
+            data = _read_exact(process.stdout, size)
+            if process.stdout.read(1) != b"\n":
+                raise ValueError(f"Missing cat-file record terminator for {original_name}")
+
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            if mode == "100755":
+                target.chmod(target.stat().st_mode | 0o111)
+            exported_paths += 1
+        process.stdin.close()
     except Exception:
         process.kill()
         process.wait()
+        if process.stdin and not process.stdin.closed:
+            process.stdin.close()
+        process.stdout.close()
+        process.stderr.close()
         raise
 
     stderr = process.stderr.read().decode("utf-8", errors="replace").strip()
     return_code = process.wait()
+    process.stdout.close()
+    process.stderr.close()
     if return_code:
-        raise RuntimeError(f"Git archive failed with exit code {return_code}: {stderr}")
+        raise RuntimeError(f"Git cat-file failed with exit code {return_code}: {stderr}")
     return rewrites, exported_paths
 
 
@@ -203,7 +256,7 @@ def sync(
             origin = _git("remote", "get-url", "origin", cwd=checkout)
             if origin.rstrip("/") != repo_url.rstrip("/"):
                 raise ValueError(f"Unexpected upstream origin: {origin}")
-            path_rewrites, exported_paths = export_git_archive(checkout, staging)
+            path_rewrites, exported_paths = export_git_tree(checkout, staging)
 
         if not (staging / "LICENSE").is_file():
             raise ValueError("Staged upstream copy is missing LICENSE")

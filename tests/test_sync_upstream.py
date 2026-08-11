@@ -11,6 +11,7 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 from sync_upstream import (  # noqa: E402
     _git,
     copy_worktree,
+    export_git_tree,
     sanitize_git_path,
     validate_checkout,
 )
@@ -75,6 +76,40 @@ class SyncUpstreamTests(unittest.TestCase):
             "OLD_GALLERY_RSCRIPT/%2AR",
         )
         self.assertEqual(sanitize_git_path("277-example.Rmd"), "277-example.Rmd")
+
+    def test_export_git_tree_reads_committed_blobs_without_checkout(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            checkout = root / "checkout"
+            destination = root / "destination"
+            subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True)
+            subprocess.run(
+                ["git", "-C", str(checkout), "config", "user.name", "Test"],
+                check=True,
+            )
+            subprocess.run(
+                ["git", "-C", str(checkout), "config", "user.email", "test@local.invalid"],
+                check=True,
+            )
+            (checkout / "LICENSE").write_text("MIT License", encoding="utf-8")
+            (checkout / "example.Rmd").write_text("plot(1:3)", encoding="utf-8")
+            subprocess.run(["git", "-C", str(checkout), "add", "."], check=True)
+            subprocess.run(
+                ["git", "-C", str(checkout), "commit", "-m", "example"],
+                check=True,
+                capture_output=True,
+            )
+            (checkout / "LICENSE").unlink()
+            (checkout / "example.Rmd").unlink()
+
+            rewrites, count = export_git_tree(checkout, destination)
+
+            self.assertEqual(rewrites, {})
+            self.assertEqual(count, 2)
+            self.assertEqual(
+                (destination / "example.Rmd").read_text(encoding="utf-8"),
+                "plot(1:3)",
+            )
 
     def test_copy_worktree_excludes_git(self):
         with tempfile.TemporaryDirectory() as raw:
