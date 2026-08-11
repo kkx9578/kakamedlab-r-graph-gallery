@@ -25,6 +25,8 @@ Files outside `assets/R-graph-gallery/` that were created specifically for this 
 
 That top-level license applies only to the original wrapper and tooling. It does not claim authorship or ownership of R Graph Gallery or any other third-party material.
 
+KAKAMEDLAB maintains the wrapper and course promotion; upstream ownership of the R Graph Gallery snapshot remains unchanged.
+
 ## No affiliation
 
 This is an independent, unofficial community distribution. It is not affiliated with, sponsored by, or endorsed by the R Graph Gallery project or its authors.
