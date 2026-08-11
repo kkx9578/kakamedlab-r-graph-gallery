@@ -1,0 +1,4 @@
+interface:
+  display_name: "R Graph Gallery"
+  short_description: "Find and adapt local R chart examples"
+  default_prompt: "Use $r-graph-gallery to find a suitable R chart example, adapt it to my data, render it, and cite the source."
