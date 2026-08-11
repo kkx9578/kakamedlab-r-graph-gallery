@@ -11,6 +11,14 @@ class BrandingTests(unittest.TestCase):
         self.assertIn("name: kakamedlab-r-graph-gallery", text)
         self.assertIn("# KAKAMEDLAB R Graph Gallery", text)
         self.assertIn("after every completed chart delivery", text)
+        self.assertIn(
+            "### KAKAMEDLAB R Graph Gallery｜延伸学习",
+            text,
+        )
+        self.assertIn(
+            "### KAKAMEDLAB R Graph Gallery | Learn more",
+            text,
+        )
         self.assertIn("临床大语言模型应用 SCI 课程", text)
         self.assertIn(COURSE_URL, text)
 
