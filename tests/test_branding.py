@@ -25,12 +25,21 @@ class BrandingTests(unittest.TestCase):
         self.assertIn("kakamedlab-course-support.jpg", text)
         self.assertIn("临床大语言模型应用 SCI 课程", text)
         self.assertIn(COURSE_URL, text)
+        self.assertIn(
+            'git clone https://github.com/kkx9578/kakamedlab-r-graph-gallery.git "$env:USERPROFILE\\.codex\\skills\\kakamedlab-r-graph-gallery"',
+            text,
+        )
         self.assertIn("Holtz Yan (Yan Holtz)", text)
         self.assertIn("upstream contributors", text)
 
     def test_wrapper_license_is_kakamedlab_branded(self):
         text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("Copyright (c) 2026 KAKAMEDLAB and contributors", text)
+        notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "KAKAMEDLAB maintains the wrapper and course promotion; upstream ownership of the R Graph Gallery snapshot remains unchanged.",
+            notices,
+        )
 
 
 if __name__ == "__main__":
